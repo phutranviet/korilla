@@ -38,10 +38,12 @@ Korallia.components.BikeCard = {
                     <div class="price-box">
                         <span class="price-label">{{ $t('perDay') }}</span>
                         <strong class="price-value">{{ $money(bike.priceDay) }}</strong>
+                        <small class="price-note" v-if="$moneyNote(bike.priceDay)">{{ $moneyNote(bike.priceDay) }}</small>
                     </div>
                     <div class="price-box">
                         <span class="price-label">{{ $t('perMonth') }}</span>
                         <strong class="price-value">{{ $money(bike.priceMonth) }}</strong>
+                        <small class="price-note" v-if="$moneyNote(bike.priceMonth)">{{ $moneyNote(bike.priceMonth) }}</small>
                     </div>
                 </div>
 

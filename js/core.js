@@ -10,6 +10,8 @@
         'room-card': 'RoomCard',
         'room-modal': 'RoomModal',
         'bike-card': 'BikeCard',
+        'bike-tile': 'BikeTile',
+        'bike-modal': 'BikeModal',
         'whatsapp-button': 'WhatsappButton',
         lightbox: 'Lightbox',
         'video-card': 'VideoCard'
@@ -19,6 +21,7 @@
         const app = Vue.createApp(options);
         app.config.globalProperties.$t = K.i18n.t;
         app.config.globalProperties.$money = K.i18n.money;
+        app.config.globalProperties.$moneyNote = K.i18n.moneyNote;
         Object.entries(REGISTER).forEach(([tag, name]) => {
             if (K.components[name]) app.component(tag, K.components[name]);
         });

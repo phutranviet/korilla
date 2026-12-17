@@ -16,82 +16,125 @@
 <div id="admin" v-cloak>
 
     <!-- Đăng nhập -->
-    <form v-if="!authed" class="login" @submit.prevent="login">
-        <h1>Quản lý xe thuê</h1>
-        <input type="password" v-model="password" placeholder="Mật khẩu admin" autocomplete="current-password" autofocus>
-        <button class="btn primary" :disabled="busy || !password">{{ busy ? 'Đang kiểm tra...' : 'Đăng nhập' }}</button>
-        <p class="err" v-if="error">{{ error }}</p>
-    </form>
+    <div v-if="!authed" class="login-wrap">
+        <form class="login" @submit.prevent="login">
+            <div class="logo">K</div>
+            <h1>Quản lý xe thuê</h1>
+            <p>Korallia Apartment</p>
+            <input type="password" v-model="password" placeholder="Mật khẩu admin" autocomplete="current-password" autofocus>
+            <button class="btn primary block" :disabled="busy || !password">{{ busy ? 'Đang kiểm tra...' : 'Đăng nhập' }}</button>
+            <p class="err" v-if="error">{{ error }}</p>
+        </form>
+    </div>
 
     <template v-else>
         <header class="topbar">
-            <h1>Quản lý xe thuê <small>({{ bikes.length }} xe)</small></h1>
-            <div>
-                <a class="btn" href="./bikes.html" target="_blank" rel="noopener">Xem trang xe</a>
+            <div class="brand"><span class="logo sm">K</span><strong>Quản lý xe thuê</strong></div>
+            <div class="top-actions">
+                <a class="btn" href="./bikes.html" target="_blank" rel="noopener">Xem trang xe &#8599;</a>
                 <button class="btn" @click="logout">Đăng xuất</button>
             </div>
         </header>
 
-        <p v-if="seeded" class="note">Chưa có dữ liệu trên server, đang hiện xe mẫu từ code. Bấm <b>Lưu tất cả</b> để đưa lên server.</p>
-        <p v-if="loading">Đang tải...</p>
+        <div class="wrap">
+            <p v-if="seeded" class="note">Chưa có dữ liệu trên server, đang hiện xe mẫu từ code. Bấm <b>Lưu tất cả</b> để đưa lên server.</p>
+            <p v-if="loading" class="muted">Đang tải...</p>
 
-        <main class="list">
-            <section class="bike" v-for="(b, bi) in bikes" :key="b.id">
-                <div class="bike-head">
-                    <h2>{{ b.name || 'Xe mới' }}</h2>
-                    <div class="row-btns">
-                        <button class="btn sm" :disabled="bi === 0" @click="moveBike(bi, -1)" title="Đưa lên">&uarr;</button>
-                        <button class="btn sm" :disabled="bi === bikes.length - 1" @click="moveBike(bi, 1)" title="Đưa xuống">&darr;</button>
-                        <button class="btn sm danger" @click="removeBike(bi)">Xóa xe</button>
+            <!-- ===== DANH SÁCH XE ===== -->
+            <section v-if="!current">
+                <div class="list-head">
+                    <h1>Xe cho thuê <span class="count">{{ bikes.length }}</span></h1>
+                    <div class="list-tools">
+                        <input class="search" v-model="q" placeholder="Tìm xe..." type="search">
+                        <button class="btn primary" @click="addBike">+ Thêm xe</button>
                     </div>
                 </div>
 
-                <div class="grid">
-                    <label>Tên xe<input v-model="b.name" maxlength="80" placeholder="Honda PCX"></label>
-                    <label>Giá / ngày (VND)<input type="number" min="0" step="1000" v-model.number="b.priceDay"></label>
-                    <label>Giá / tháng (VND)<input type="number" min="0" step="1000" v-model.number="b.priceMonth"></label>
-                    <label>Tên chủ xe<input v-model="b.owner.name" maxlength="60"></label>
-                    <label>SĐT / WhatsApp chủ xe<input v-model="b.owner.phone" maxlength="20" inputmode="tel"></label>
-                </div>
-
-                <h3>Mô tả</h3>
-                <div class="tabs">
-                    <button v-for="l in langs" :key="l.code" type="button" :class="{ on: tab[b.id] === l.code || (!tab[b.id] && l.code === 'vi') }" @click="tab[b.id] = l.code">
-                        {{ l.label }}<i v-if="filled(b, l.code)"> &#10003;</i>
-                    </button>
-                </div>
-                <div class="grid one" v-for="l in [langOf(b)]" :key="l">
-                    <label>Loại xe<input v-model="b.text[l].type" maxlength="60" placeholder="Xe tay ga"></label>
-                    <label>Mô tả<textarea rows="3" v-model="b.text[l].desc" maxlength="600"></textarea></label>
-                    <label>Đặc điểm (mỗi dòng một ý)<textarea rows="3" v-model="b.text[l].featuresText"></textarea></label>
-                    <p class="hint">Chỉ cần điền Tiếng Việt và English. Ngôn ngữ nào để trống sẽ hiện bằng English.</p>
-                </div>
-
-                <h3>Hình ảnh <small>(ảnh đầu tiên là ảnh đại diện, hiện ở trang chủ)</small></h3>
-                <div class="imgs">
-                    <figure v-for="(u, ii) in b.images" :key="u">
-                        <img :src="thumb(u)" alt="" loading="lazy">
-                        <span class="cover" v-if="ii === 0">Đại diện</span>
-                        <div class="row-btns">
-                            <button class="btn sm" :disabled="ii === 0" @click="moveImg(b, ii, -1)">&larr;</button>
-                            <button class="btn sm" :disabled="ii === b.images.length - 1" @click="moveImg(b, ii, 1)">&rarr;</button>
-                            <button class="btn sm danger" @click="b.images.splice(ii, 1)">&times;</button>
+                <div class="tiles">
+                    <article class="tile" v-for="b in filtered" :key="b.id" @click="openBike(b.id)">
+                        <div class="tile-img">
+                            <img v-if="b.images.length" :src="thumb(b.images[0])" alt="" loading="lazy">
+                            <span v-else class="noimg">Chưa có ảnh</span>
+                            <span class="badge" v-if="bikes.indexOf(b) === 0">Đại diện trang chủ</span>
                         </div>
-                    </figure>
-                    <label class="add-img">
-                        <span>{{ uploading[b.id] || '+ Thêm ảnh' }}</span>
-                        <input type="file" accept="image/*" multiple :disabled="!!uploading[b.id]" @change="addImages(b, $event)">
-                    </label>
+                        <div class="tile-body">
+                            <h3>{{ b.name || 'Xe chưa đặt tên' }}</h3>
+                            <p class="muted">{{ vnd(b.priceDay) }}/ngày &middot; {{ vnd(b.priceMonth) }}/tháng</p>
+                            <p class="muted sm">{{ b.images.length }} ảnh</p>
+                        </div>
+                        <div class="tile-actions" @click.stop>
+                            <button class="btn sm" :disabled="bikes.indexOf(b) === 0" @click="moveBike(bikes.indexOf(b), -1)" title="Đưa lên trước">&larr;</button>
+                            <button class="btn sm" :disabled="bikes.indexOf(b) === bikes.length - 1" @click="moveBike(bikes.indexOf(b), 1)" title="Đưa ra sau">&rarr;</button>
+                            <button class="btn sm primary" @click="openBike(b.id)">Sửa</button>
+                        </div>
+                    </article>
+                    <p class="muted" v-if="!filtered.length && !loading">Không có xe nào.</p>
                 </div>
             </section>
-        </main>
 
-        <button class="btn" @click="addBike">+ Thêm xe mới</button>
+            <!-- ===== SỬA 1 XE ===== -->
+            <section v-else class="editor" :key="current.id">
+                <div class="ed-head">
+                    <button class="btn" @click="back">&larr; Danh sách</button>
+                    <h1>{{ current.name || 'Xe mới' }}</h1>
+                    <button class="btn danger" @click="removeBike">Xóa xe</button>
+                </div>
+
+                <div class="card">
+                    <h2>Thông tin</h2>
+                    <div class="grid">
+                        <label class="span2">Tên xe<input v-model="current.name" maxlength="80" placeholder="Honda PCX"></label>
+                        <label>Giá / ngày (VND)<input type="number" min="0" step="1000" v-model.number="current.priceDay"></label>
+                        <label>Giá / tháng (VND)<input type="number" min="0" step="1000" v-model.number="current.priceMonth"></label>
+                        <label>Tên chủ xe<input v-model="current.owner.name" maxlength="60"></label>
+                        <label>SĐT / WhatsApp<input v-model="current.owner.phone" maxlength="20" inputmode="tel"></label>
+                    </div>
+                    <p class="hint">Giá nhập bằng VND, các ngôn ngữ khác trên web tự quy đổi gần đúng sang USD, JPY, KRW, RUB, UAH.</p>
+                </div>
+
+                <div class="card">
+                    <h2>Hình ảnh <small>{{ current.images.length }} ảnh &middot; ảnh đầu tiên là ảnh đại diện</small></h2>
+                    <div class="imgs">
+                        <figure v-for="(u, ii) in current.images" :key="u">
+                            <img :src="thumb(u)" alt="" loading="lazy">
+                            <span class="cover" v-if="ii === 0">Đại diện</span>
+                            <button class="x" title="Xóa ảnh" @click="current.images.splice(ii, 1)">&times;</button>
+                            <div class="row-btns">
+                                <button class="btn sm" :disabled="ii === 0" @click="moveImg(current, ii, -1)">&larr;</button>
+                                <button class="btn sm" :disabled="ii === 0" @click="makeCover(current, ii)" title="Đặt làm ảnh đại diện">&#9733;</button>
+                                <button class="btn sm" :disabled="ii === current.images.length - 1" @click="moveImg(current, ii, 1)">&rarr;</button>
+                            </div>
+                        </figure>
+                        <label class="add-img" :class="{ over: dragging }" @dragover.prevent="dragging = true" @dragleave="dragging = false"
+                               @drop.prevent="dragging = false; addImages(current, $event.dataTransfer.files)">
+                            <span>{{ uploading[current.id] || '+ Thêm ảnh' }}</span>
+                            <small v-if="!uploading[current.id]">bấm chọn hoặc kéo thả</small>
+                            <input type="file" accept="image/*" multiple :disabled="!!uploading[current.id]" @change="addImages(current, $event.target.files); $event.target.value = ''">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Mô tả</h2>
+                    <div class="tabs">
+                        <button v-for="l in langs" :key="l.code" type="button" :class="{ on: langOf(current) === l.code }" @click="tab[current.id] = l.code">
+                            {{ l.label }}<i v-if="filled(current, l.code)"> &#10003;</i>
+                        </button>
+                    </div>
+                    <div class="grid one" v-for="l in [langOf(current)]" :key="l">
+                        <label>Loại xe<input v-model="current.text[l].type" maxlength="60" placeholder="Xe tay ga"></label>
+                        <label>Mô tả<textarea rows="3" v-model="current.text[l].desc" maxlength="600"></textarea></label>
+                        <label>Đặc điểm <small>(mỗi dòng một ý)</small><textarea rows="4" v-model="current.text[l].featuresText"></textarea></label>
+                    </div>
+                    <p class="hint">Chỉ cần điền Tiếng Việt và English. Ngôn ngữ nào để trống sẽ hiện bằng English.</p>
+                </div>
+            </section>
+        </div>
 
         <div class="savebar">
             <span class="err" v-if="error">{{ error }}</span>
             <span class="ok" v-else-if="message">{{ message }}</span>
-            <span v-else-if="dirty">Có thay đổi chưa lưu</span>
+            <span class="muted" v-else-if="dirty">Có thay đổi chưa lưu</span>
             <button class="btn primary" :disabled="busy || !dirty" @click="save">{{ busy ? 'Đang lưu...' : 'Lưu tất cả' }}</button>
         </div>
     </template>

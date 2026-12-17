@@ -9,7 +9,6 @@
     const PW_KEY = 'korallia_admin_pw';
 
     const rand = () => Math.random().toString(36).slice(2, 6);
-    const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 
     function toEdit(bike) {
         const text = {};
@@ -50,11 +49,16 @@
         data() {
             return {
                 langs: LANGS, password: sessionStorage.getItem(PW_KEY) || '', authed: false, busy: false, loading: false,
-                error: '', message: '', bikes: [], snapshot: '', seeded: false, tab: {}, uploading: {}
+                error: '', message: '', bikes: [], snapshot: '', seeded: false, tab: {}, uploading: {}, editId: null, q: '', dragging: false
             };
         },
         computed: {
-            dirty() { return JSON.stringify(this.bikes) !== this.snapshot; }
+            dirty() { return JSON.stringify(this.bikes) !== this.snapshot; },
+            current() { return this.bikes.find(b => b.id === this.editId) || null; },
+            filtered() {
+                const q = this.q.trim().toLowerCase();
+                return q ? this.bikes.filter(b => b.name.toLowerCase().includes(q)) : this.bikes;
+            }
         },
         mounted() {
             if (this.password) this.login();
@@ -97,21 +101,26 @@
             filled(b, code) { const t = b.text[code]; return !!(t.type.trim() || t.desc.trim() || t.featuresText.trim()); },
             langOf(b) { return this.tab[b.id] || 'vi'; },
             thumb(u) { return u.replace(/\.webp$/, '-thumb.webp'); },
+            vnd(n) { return new Intl.NumberFormat('vi-VN').format(n || 0) + '₫'; },
+            openBike(id) { this.editId = id; this.error = ''; window.scrollTo(0, 0); },
+            back() { this.editId = null; this.error = ''; },
             addBike() {
                 const b = toEdit({ id: 'bike-' + Date.now().toString(36) + rand(), name: '', owner: { name: 'Rich', phone: K.config.bikeHotline }, images: [], text: {} });
                 this.bikes.push(b);
-                this.$nextTick(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+                this.openBike(b.id);
             },
-            removeBike(i) {
-                if (confirm('Xóa xe "' + (this.bikes[i].name || 'chưa đặt tên') + '"? (Ảnh sẽ bị xóa khi bấm Lưu tất cả)')) this.bikes.splice(i, 1);
+            removeBike() {
+                const b = this.current;
+                if (!b || !confirm('Xóa xe "' + (b.name || 'chưa đặt tên') + '"? (Ảnh sẽ bị xóa khi bấm Lưu tất cả)')) return;
+                this.bikes.splice(this.bikes.indexOf(b), 1);
+                this.back();
             },
+            makeCover(b, i) { b.images.unshift(b.images.splice(i, 1)[0]); },
             moveBike(i, d) { const a = this.bikes; [a[i], a[i + d]] = [a[i + d], a[i]]; },
             moveImg(b, i, d) { const a = b.images; [a[i], a[i + d]] = [a[i + d], a[i]]; },
-            async addImages(b, ev) {
-                const files = Array.from(ev.target.files || []);
-                ev.target.value = '';
+            async addImages(b, fileList) {
+                const files = Array.from(fileList || []).filter(f => /^image\//.test(f.type));
                 if (!files.length) return;
-                // Xe mới chưa có id đẹp: lấy từ tên xe nếu đã nhập (chỉ khi chưa có ảnh nào)
                 const base = 'bikes/' + b.id;
                 this.error = '';
                 try {

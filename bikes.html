@@ -118,6 +118,8 @@
     <script defer src="./js/components/AppHeader.js"></script>
     <script defer src="./js/components/AppFooter.js"></script>
     <script defer src="./js/components/BikeCard.js"></script>
+    <script defer src="./js/components/BikeTile.js"></script>
+    <script defer src="./js/components/BikeModal.js"></script>
     <script defer src="./js/core.js"></script>
     <script defer src="./js/bikes-app.js"></script>
     <style>
@@ -143,9 +145,13 @@
             <p>{{ $t('bikeHeroDesc') }}</p>
         </section>
 
-        <main class="container bike-list">
-            <bike-card v-for="(b, i) in bikes" :key="b.id" :bike="b" :priority="i === 0"></bike-card>
+        <main class="container">
+            <div class="bike-grid">
+                <bike-tile v-for="(b, i) in bikes" :key="b.id" :bike="b" :priority="i < 3" @open="openBike(b.id)"></bike-tile>
+            </div>
         </main>
+
+        <bike-modal v-if="selected" :bike="selected" @close="closeBike"></bike-modal>
 
         <app-footer :whatsapp="owner.whatsapp"></app-footer>
         <lightbox></lightbox>
