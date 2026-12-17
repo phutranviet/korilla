@@ -86,3 +86,28 @@ label small{font-weight:400;color:var(--muted)}
   .list-tools{justify-content:stretch}.search{max-width:none}
   .card{padding:16px}
 }
+
+/* Tabs + Lịch xem phòng */
+.seg{display:inline-flex;background:#e9e5db;border-radius:12px;padding:4px;gap:4px;margin-bottom:20px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;padding:8px 18px;border-radius:9px;font:inherit;cursor:pointer;color:#5b564d}
+.seg button.on{background:#fff;color:#25221d;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg.small{display:flex;margin-bottom:14px}.seg.small button{padding:6px 12px;font-size:13px}
+.pill{display:inline-block;background:#d93025;color:#fff;font-size:11px;border-radius:20px;padding:0 7px;margin-left:7px;line-height:18px}
+.vrow{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.vrow.st-pending{border-left:4px solid #e8a317}.vrow.st-approved{border-left:4px solid #2a9d4a}.vrow.st-done{border-left:4px solid #999}.vrow.st-rejected{border-left:4px solid #d93025}
+.vmain{display:flex;align-items:center;gap:16px;padding:14px 16px;cursor:pointer}
+.vmain:hover{background:#fbfaf6}
+.vwhen{display:flex;flex-direction:column;min-width:86px;text-align:center;background:#f6f4ef;border-radius:10px;padding:6px 10px}
+.vwhen span{color:var(--muted);font-size:13px}
+.vwho{flex:1;min-width:0}.vwho p{overflow-wrap:anywhere}
+.status{font-size:12px;padding:3px 11px;border-radius:20px;background:#eee;white-space:nowrap}
+.status.pending{background:#fff3cd;color:#8a6100}.status.approved{background:#d8f3e0;color:#1f7a3a}.status.rejected{background:#fde0de;color:#b3261e}
+.vdetail{border-top:1px solid var(--line);padding:16px;background:#fcfbf8}
+.vcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.vpass img{width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:#eee;cursor:zoom-in}
+.vpass h4{margin:0 0 8px}.vinfo p{margin:0 0 6px}
+.compose{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vbtns.main{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.btn.wa{background:#25d366;border-color:#25d366;color:#fff}.btn.zalo{background:#0068ff;border-color:#0068ff;color:#fff}
+@media (max-width:640px){.vcols{grid-template-columns:1fr}.vmain{flex-wrap:wrap}.vwho{flex:1 1 60%}}

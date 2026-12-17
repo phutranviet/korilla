@@ -801,3 +801,28 @@ footer {
     /* Trên điện thoại dùng vuốt: ẩn nút mũi tên cho khỏi che ảnh */
     .lb-nav { display: none; }
 }
+
+/* ===== FORM ĐẶT LỊCH XEM PHÒNG ===== */
+.booking-form .form-row { margin-bottom: 10px; }
+.booking-form select, .booking-form .form-row input[type="date"], .booking-form .form-row input[type="time"] {
+    padding: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text); border-radius: 4px; font-size: 1rem; min-width: 0;
+}
+.booking-form select { flex: 0 0 auto; }
+.booking-form .fld { flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.booking-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.passport-box { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 6px 0 4px; }
+.passport-pick input { display: none; }
+.passport-pick .btn-cta { display: inline-block; cursor: pointer; padding: 10px 16px; }
+.passport-thumb { height: 48px; border-radius: 6px; border: 1px solid var(--border); }
+.passport-hint { flex: 1 1 100%; font-size: 0.8rem; color: var(--muted); margin: 0; }
+.consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; margin-top: 10px; color: var(--text); cursor: pointer; }
+.consent input { margin-top: 3px; flex: 0 0 auto; }
+.form-err { color: #c0392b; font-size: 0.9rem; margin: 10px 0 0; }
+.btn-submit:disabled { opacity: 0.6; cursor: wait; }
+.booking-done { text-align: center; padding: 14px 8px; }
+.booking-done h5 { font-size: 1.15rem; color: var(--primary-color); margin-bottom: 6px; }
+.booking-form .fld input { flex: none; width: 100%; }
+.passport-pick .btn-cta {
+    background: transparent; color: var(--text); border: 1.5px dashed var(--primary-color); border-radius: 8px; font-weight: 600;
+}
+.passport-pick:hover .btn-cta { background: var(--primary-color); color: #fff; border-style: solid; }

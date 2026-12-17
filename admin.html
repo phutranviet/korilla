@@ -37,6 +37,12 @@
         </header>
 
         <div class="wrap">
+            <nav class="seg">
+                <button :class="{ on: section === 'bikes' }" @click="section = 'bikes'">Xe cho thuê</button>
+                <button :class="{ on: section === 'viewings' }" @click="openViewings">Lịch xem phòng<span class="pill" v-if="pendingCount">{{ pendingCount }}</span></button>
+            </nav>
+
+            <template v-if="section === 'bikes'">
             <p v-if="seeded" class="note">Chưa có dữ liệu trên server, đang hiện xe mẫu từ code. Bấm <b>Lưu tất cả</b> để đưa lên server.</p>
             <p v-if="loading" class="muted">Đang tải...</p>
 
@@ -129,9 +135,88 @@
                     <p class="hint">Chỉ cần điền Tiếng Việt và English. Ngôn ngữ nào để trống sẽ hiện bằng English.</p>
                 </div>
             </section>
+            </template>
+
+            <!-- ===== LỊCH XEM PHÒNG ===== -->
+            <section v-else>
+                <div class="list-head">
+                    <h1>Lịch xem phòng <span class="count">{{ viewings.length }}</span></h1>
+                    <div class="list-tools">
+                        <button class="btn" @click="showSettings = !showSettings">Mã vào tòa nhà</button>
+                        <button class="btn" :disabled="vLoading" @click="loadViewings">{{ vLoading ? 'Đang tải...' : 'Tải lại' }}</button>
+                    </div>
+                </div>
+                <p class="err" v-if="vError">{{ vError }}</p>
+
+                <div class="card" v-if="showSettings">
+                    <h2>Mã vào tòa nhà <small>dùng để soạn tin gửi khách, được mã hóa khi lưu</small></h2>
+                    <div class="grid">
+                        <label>Mã thang máy<input v-model="settings.elevator" maxlength="100"></label>
+                        <label>Mã cửa ra vào<input v-model="settings.door" maxlength="100"></label>
+                        <label>Mã lên cầu thang<input v-model="settings.stairs" maxlength="100"></label>
+                        <label>Ghi chú thêm (tùy chọn)<input v-model="settings.note" maxlength="300" placeholder="Phòng trống thường không khóa cửa"></label>
+                    </div>
+                    <p style="margin:14px 0 0"><button class="btn primary" :disabled="sBusy" @click="saveSettings">{{ sBusy ? 'Đang lưu...' : 'Lưu mã' }}</button> <span class="ok" v-if="sMsg">{{ sMsg }}</span></p>
+                </div>
+
+                <div class="seg small">
+                    <button v-for="f in vFilters" :key="f.k" :class="{ on: vFilter === f.k }" @click="vFilter = f.k">{{ f.label }} ({{ countOf(f.k) }})</button>
+                </div>
+
+                <p class="muted" v-if="!vShown.length && !vLoading">Chưa có lịch nào.</p>
+                <article class="vrow" v-for="r in vShown" :key="r.id" :class="'st-' + r.status">
+                    <div class="vmain" @click="toggleV(r)">
+                        <div class="vwhen"><strong>{{ fmtDate(r.date) }}</strong><span>{{ r.time }}</span></div>
+                        <div class="vwho">
+                            <h3>{{ r.name }}</h3>
+                            <p class="muted">{{ r.roomTitle }} &middot; {{ r.contactType === 'zalo' ? 'Zalo' : 'WhatsApp' }} {{ r.phone }}</p>
+                        </div>
+                        <span class="status" :class="r.status">{{ statusLabel[r.status] }}</span>
+                    </div>
+
+                    <div class="vdetail" v-if="openId === r.id">
+                        <div class="vcols">
+                            <div class="vpass">
+                                <h4>Passport</h4>
+                                <img v-if="passportUrls[r.id]" :src="passportUrls[r.id]" alt="passport" @click="openImg(passportUrls[r.id])">
+                                <button v-else class="btn" :disabled="passBusy === r.id" @click="showPassport(r)">{{ passBusy === r.id ? 'Đang tải...' : 'Xem ảnh passport' }}</button>
+                            </div>
+                            <div class="vinfo">
+                                <p><b>Ngày giờ:</b> {{ fmtDate(r.date) }} lúc {{ r.time }} (giờ VN)</p>
+                                <p><b>Liên hệ:</b> {{ r.contactType === 'zalo' ? 'Zalo' : 'WhatsApp' }} {{ r.phone }}</p>
+                                <p><b>Ngôn ngữ khách:</b> {{ r.lang }}</p>
+                                <p v-if="r.note"><b>Ghi chú:</b> {{ r.note }}</p>
+                                <label>Ghi chú nội bộ<textarea rows="2" v-model="r.adminNote" maxlength="500"></textarea></label>
+                            </div>
+                        </div>
+
+                        <div class="compose" v-if="composeId === r.id">
+                            <label>Tin nhắn gửi khách <small>(sửa tùy ý trước khi gửi)</small>
+                                <textarea rows="9" v-model="composeText"></textarea>
+                            </label>
+                            <p class="err" v-if="!settings.elevator && !settings.door && !settings.stairs">Chưa nhập mã vào tòa nhà. Bấm nút "Mã vào tòa nhà" ở trên để nhập, rồi bấm "Soạn lại tin".</p>
+                            <div class="vbtns">
+                                <button class="btn wa" @click="sendWhatsApp(r)">Gửi WhatsApp</button>
+                                <button class="btn zalo" @click="sendZalo(r)">Mở Zalo (tự sao chép tin)</button>
+                                <button class="btn" @click="copyText">Sao chép</button>
+                            </div>
+                            <p class="ok" v-if="copied">Đã sao chép tin nhắn</p>
+                        </div>
+
+                        <div class="vbtns main">
+                            <button class="btn primary" :disabled="vBusy" @click="approve(r)">{{ r.status === 'approved' ? 'Soạn lại tin gửi khách' : 'Duyệt và soạn tin' }}</button>
+                            <button class="btn" :disabled="vBusy || r.status === 'done'" @click="setStatus(r, 'done')">Đã xem xong</button>
+                            <button class="btn" :disabled="vBusy || r.status === 'rejected'" @click="setStatus(r, 'rejected')">Từ chối</button>
+                            <button class="btn" :disabled="vBusy" @click="setStatus(r, r.status)">Lưu ghi chú</button>
+                            <button class="btn danger" :disabled="vBusy" @click="removeV(r)">Xóa (cả passport)</button>
+                        </div>
+                    </div>
+                </article>
+                <p class="hint">Lịch và ảnh passport được mã hóa khi lưu và tự xóa 30 ngày sau ngày xem phòng.</p>
+            </section>
         </div>
 
-        <div class="savebar">
+        <div class="savebar" v-if="section === 'bikes'">
             <span class="err" v-if="error">{{ error }}</span>
             <span class="ok" v-else-if="message">{{ message }}</span>
             <span class="muted" v-else-if="dirty">Có thay đổi chưa lưu</span>

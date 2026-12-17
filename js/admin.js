@@ -45,15 +45,50 @@
         return blob;
     }
 
+
+    /* Tin nhắn gửi khách theo ngôn ngữ của khách */
+    const MSG = {
+        vi: { hi: 'Chào {name}, lịch xem phòng {room} tại Korallia Apartment đã được xác nhận: {time} ngày {date}.', addr: 'Địa chỉ: {v}', access: 'Cách vào tòa nhà:', elevator: 'Mã thang máy: {v}', door: 'Mã cửa ra vào: {v}', stairs: 'Mã lên cầu thang: {v}', bye: 'Vui lòng không chia sẻ các mã này. Cần hỗ trợ xin gọi {v}.' },
+        en: { hi: 'Hello {name}, your viewing of {room} at Korallia Apartment is confirmed for {time} on {date}.', addr: 'Address: {v}', access: 'How to enter the building:', elevator: 'Elevator code: {v}', door: 'Entrance door code: {v}', stairs: 'Stairs code: {v}', bye: 'Please keep these codes private. Call {v} if you need help.' },
+        ja: { hi: '{name}様、Korallia Apartmentの{room}の内見を{date} {time}で確定しました。', addr: '住所: {v}', access: '建物への入り方:', elevator: 'エレベーターのコード: {v}', door: '入口ドアのコード: {v}', stairs: '階段のコード: {v}', bye: 'これらのコードは他の方に共有しないでください。ご不明な点は {v} までお電話ください。' },
+        ko: { hi: '{name}님, Korallia Apartment {room} 방문이 {date} {time}로 확정되었습니다.', addr: '주소: {v}', access: '건물 출입 방법:', elevator: '엘리베이터 코드: {v}', door: '출입문 코드: {v}', stairs: '계단 코드: {v}', bye: '이 코드는 다른 사람과 공유하지 마세요. 도움이 필요하면 {v}로 전화해 주세요.' },
+        ru: { hi: 'Здравствуйте, {name}! Ваш просмотр {room} в Korallia Apartment подтверждён на {date} в {time}.', addr: 'Адрес: {v}', access: 'Как попасть в здание:', elevator: 'Код лифта: {v}', door: 'Код входной двери: {v}', stairs: 'Код лестницы: {v}', bye: 'Пожалуйста, не передавайте эти коды другим. Если нужна помощь, звоните {v}.' },
+        uk: { hi: 'Вітаємо, {name}! Ваш перегляд {room} у Korallia Apartment підтверджено на {date} о {time}.', addr: 'Адреса: {v}', access: 'Як потрапити до будівлі:', elevator: 'Код ліфта: {v}', door: 'Код вхідних дверей: {v}', stairs: 'Код сходів: {v}', bye: 'Будь ласка, не передавайте ці коди іншим. Якщо потрібна допомога, телефонуйте {v}.' }
+    };
+    const fill = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+    const fmtDate = d => (d || '').split('-').reverse().join('/');
+    const chatDigits = phone => { const d = String(phone).replace(/\D/g, ''); return !String(phone).startsWith('+') && d.startsWith('0') ? '84' + d.slice(1) : d; };
+
+    function buildMessage(r, st) {
+        const m = MSG[r.lang] || MSG.en;
+        const lines = [fill(m.hi, { name: r.name, room: r.roomTitle, time: r.time, date: fmtDate(r.date) }), '', fill(m.addr, { v: K.config.address.replace(/\u00A0/g, ' ') })];
+        const codes = [['elevator', st.elevator], ['door', st.door], ['stairs', st.stairs]].filter(c => c[1]);
+        if (codes.length) { lines.push('', m.access); codes.forEach(([k, v], i) => lines.push((i + 1) + '. ' + fill(m[k], { v }))); }
+        if (st.note) lines.push('', st.note);
+        lines.push('', fill(m.bye, { v: K.config.hotline }));
+        return lines.join('\n');
+    }
+
     Vue.createApp({
         data() {
             return {
                 langs: LANGS, password: sessionStorage.getItem(PW_KEY) || '', authed: false, busy: false, loading: false,
-                error: '', message: '', bikes: [], snapshot: '', seeded: false, tab: {}, uploading: {}, editId: null, q: '', dragging: false
+                error: '', message: '', bikes: [], snapshot: '', seeded: false, tab: {}, uploading: {}, editId: null, q: '', dragging: false,
+                section: 'bikes', viewings: [], vLoading: false, vError: '', vFilter: 'pending', openId: null, passportUrls: {}, passBusy: '',
+                composeId: null, composeText: '', copied: false, vBusy: false, showSettings: false, settings: { elevator: '', door: '', stairs: '', note: '' }, sBusy: false, sMsg: '',
+                statusLabel: { pending: 'Chờ duyệt', approved: 'Đã duyệt', done: 'Đã xem', rejected: 'Từ chối' },
+                vFilters: [{ k: 'pending', label: 'Chờ duyệt' }, { k: 'approved', label: 'Đã duyệt' }, { k: 'done', label: 'Đã xem' }, { k: 'rejected', label: 'Từ chối' }, { k: 'all', label: 'Tất cả' }]
             };
         },
         computed: {
             dirty() { return JSON.stringify(this.bikes) !== this.snapshot; },
+            pendingCount() { return this.viewings.filter(r => r.status === 'pending').length; },
+            vShown() {
+                const rows = this.vFilter === 'all' ? this.viewings.slice() : this.viewings.filter(r => r.status === this.vFilter || r.id === this.openId); // dòng đang mở luôn hiện, kể cả khi vừa đổi trạng thái
+                const key = r => r.date + r.time;
+                rows.sort((a, b) => (['done', 'rejected'].includes(this.vFilter) ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b))));
+                return rows;
+            },
             current() { return this.bikes.find(b => b.id === this.editId) || null; },
             filtered() {
                 const q = this.q.trim().toLowerCase();
@@ -79,6 +114,7 @@
                     sessionStorage.setItem(PW_KEY, this.password);
                     this.authed = true;
                     await this.load();
+                    this.loadViewings();
                 } catch (e) {
                     this.authed = false; sessionStorage.removeItem(PW_KEY);
                     this.error = /fetch|Failed|JSON/i.test(e.message) ? 'Không kết nối được server' : e.message;
@@ -86,7 +122,7 @@
             },
             logout() {
                 if (this.dirty && !confirm('Còn thay đổi chưa lưu, vẫn đăng xuất?')) return;
-                sessionStorage.removeItem(PW_KEY); this.password = ''; this.authed = false; this.bikes = [];
+                sessionStorage.removeItem(PW_KEY); this.password = ''; this.authed = false; this.bikes = []; this.viewings = []; this.passportUrls = {}; this.section = 'bikes';
             },
             async load() {
                 this.loading = true;
@@ -97,6 +133,61 @@
                     this.bikes = src.map(toEdit);
                     this.snapshot = this.seeded ? '' : JSON.stringify(this.bikes);
                 } catch (e) { this.error = e.message; } finally { this.loading = false; }
+            },
+
+            /* ===== Lịch xem phòng ===== */
+            fmtDate,
+            countOf(k) { return k === 'all' ? this.viewings.length : this.viewings.filter(r => r.status === k).length; },
+            openViewings() { this.section = 'viewings'; this.loadViewings(); this.loadSettings(); },
+            async loadViewings() {
+                this.vLoading = true; this.vError = '';
+                try { this.viewings = await this.api('/api/viewings', { headers: this.headers(), cache: 'no-store' }); }
+                catch (e) { this.vError = e.message; } finally { this.vLoading = false; }
+            },
+            async loadSettings() {
+                try { Object.assign(this.settings, await this.api('/api/settings', { headers: this.headers(), cache: 'no-store' })); } catch (e) { /* hiện lỗi ở bước lưu */ }
+            },
+            async saveSettings() {
+                this.sBusy = true; this.sMsg = '';
+                try {
+                    Object.assign(this.settings, await this.api('/api/settings', { method: 'POST', headers: this.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(this.settings) }));
+                    this.sMsg = 'Đã lưu';
+                } catch (e) { this.vError = e.message; } finally { this.sBusy = false; }
+            },
+            toggleV(r) { this.openId = this.openId === r.id ? null : r.id; this.composeId = null; this.copied = false; },
+            async showPassport(r) {
+                this.passBusy = r.id;
+                try {
+                    const res = await fetch('/api/viewings?passport=' + r.id, { headers: this.headers(), cache: 'no-store' });
+                    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Lỗi ' + res.status);
+                    this.passportUrls[r.id] = URL.createObjectURL(await res.blob());
+                } catch (e) { this.vError = e.message; } finally { this.passBusy = ''; }
+            },
+            openImg(u) { window.open(u, '_blank'); },
+            async patch(r, status) {
+                this.vBusy = true; this.vError = '';
+                try {
+                    const rec = await this.api('/api/viewings', { method: 'PATCH', headers: this.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify({ id: r.id, status, adminNote: r.adminNote }) });
+                    Object.assign(r, rec);
+                    return true;
+                } catch (e) { this.vError = e.message; return false; } finally { this.vBusy = false; }
+            },
+            setStatus(r, status) { return this.patch(r, status); },
+            async approve(r) {
+                if (r.status !== 'approved' && !(await this.patch(r, 'approved'))) return;
+                await this.loadSettings();
+                this.composeId = r.id; this.composeText = buildMessage(r, this.settings); this.copied = false;
+            },
+            sendWhatsApp(r) { window.open('https://wa.me/' + chatDigits(r.phone) + '?text=' + encodeURIComponent(this.composeText), '_blank'); },
+            async copyText() { try { await navigator.clipboard.writeText(this.composeText); this.copied = true; } catch (e) { this.vError = 'Không sao chép được, hãy bôi đen và copy tay'; } },
+            async sendZalo(r) { await this.copyText(); window.open('https://zalo.me/' + chatDigits(r.phone), '_blank'); },
+            async removeV(r) {
+                if (!confirm('Xóa lịch của "' + r.name + '" và ảnh passport? Không khôi phục được.')) return;
+                this.vBusy = true;
+                try {
+                    await this.api('/api/viewings?id=' + r.id, { method: 'DELETE', headers: this.headers() });
+                    this.viewings = this.viewings.filter(x => x.id !== r.id); this.openId = null;
+                } catch (e) { this.vError = e.message; } finally { this.vBusy = false; }
             },
             filled(b, code) { const t = b.text[code]; return !!(t.type.trim() || t.desc.trim() || t.featuresText.trim()); },
             langOf(b) { return this.tab[b.id] || 'vi'; },

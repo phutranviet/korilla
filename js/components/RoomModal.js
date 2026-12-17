@@ -26,14 +26,7 @@ Korallia.components.RoomModal = {
                 </div>
                 <div class="booking-form-container">
                     <h4>{{ $t('register') }}</h4>
-                    <form :action="cfg.formAction" method="POST">
-                        <input type="hidden" name="Ten_Phong" :value="room.title">
-                        <div class="form-row">
-                            <input type="text" name="Ten_Khach" :placeholder="$t('name')" required>
-                            <input type="tel" name="So_Dien_Thoai" :placeholder="$t('phone')" required>
-                        </div>
-                        <button type="submit" class="btn-cta btn-submit">{{ $t('send') }}</button>
-                    </form>
+                    <booking-form :room="room"></booking-form>
                     <p class="call-now">
                         {{ $t('call') }} <a :href="'tel:' + cfg.hotline">{{ cfg.hotline }}</a>
                     </p>

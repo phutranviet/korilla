@@ -88,4 +88,47 @@ function readRaw(req, limit) {
     });
 }
 
-module.exports = { checkAuth, readBikes, writeBikes, sanitizeBike, deleteUnusedImages, readRaw, put, isBlobUrl };
+/* ===== Dữ liệu riêng tư (lịch xem phòng, passport, mã cửa): mã hóa AES-256-GCM bằng DATA_KEY trước khi lưu vào Blob ===== */
+function dataKey() {
+    const k = Buffer.from(String(process.env.DATA_KEY || ''), 'base64');
+    if (k.length !== 32) throw new Error('DATA_KEY is not configured on the server');
+    return k;
+}
+function encrypt(buf) {
+    const iv = crypto.randomBytes(12);
+    const c = crypto.createCipheriv('aes-256-gcm', dataKey(), iv);
+    const ct = Buffer.concat([c.update(buf), c.final()]);
+    return Buffer.concat([iv, c.getAuthTag(), ct]);
+}
+function decrypt(buf) {
+    const d = crypto.createDecipheriv('aes-256-gcm', dataKey(), buf.subarray(0, 12));
+    d.setAuthTag(buf.subarray(12, 28));
+    return Buffer.concat([d.update(buf.subarray(28)), d.final()]);
+}
+async function putEnc(path, buf) {
+    await put(path, encrypt(buf), { access: 'public', contentType: 'application/octet-stream', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 });
+}
+async function fetchBlob(b) {
+    const r = await fetch(b.url + '?v=' + new Date(b.uploadedAt).getTime());
+    if (!r.ok) throw new Error('Cannot read ' + b.pathname + ': ' + r.status);
+    return decrypt(Buffer.from(await r.arrayBuffer()));
+}
+async function getEnc(path) {
+    const { blobs } = await list({ prefix: path, limit: 1 });
+    const b = blobs.find(x => x.pathname === path);
+    return b ? fetchBlob(b) : null;
+}
+async function listEnc(prefix) {
+    const { blobs } = await list({ prefix, limit: 1000 });
+    return Promise.all(blobs.map(async b => { try { return await fetchBlob(b); } catch (e) { return null; } }));
+}
+async function delPaths(paths) {
+    const urls = [];
+    for (const p of paths) {
+        const { blobs } = await list({ prefix: p, limit: 1 });
+        blobs.filter(b => b.pathname === p).forEach(b => urls.push(b.url));
+    }
+    if (urls.length) await del(urls);
+}
+
+module.exports = { encrypt, decrypt, putEnc, getEnc, listEnc, delPaths, del, list, checkAuth, readBikes, writeBikes, sanitizeBike, deleteUnusedImages, readRaw, put, isBlobUrl };

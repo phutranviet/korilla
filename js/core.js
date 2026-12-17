@@ -9,6 +9,7 @@
         'social-links': 'SocialLinks',
         'room-card': 'RoomCard',
         'room-modal': 'RoomModal',
+        'booking-form': 'BookingForm',
         'bike-card': 'BikeCard',
         'bike-tile': 'BikeTile',
         'bike-modal': 'BikeModal',
