@@ -1,0 +1,9 @@
+{
+  "name": "korallia-apartment",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Korallia Apartment static site + Vercel serverless API for bike rental admin",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

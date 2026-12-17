@@ -44,6 +44,8 @@
         mounted() {
             window.addEventListener('keydown', this.onKeydown);
             K.img.warmAllWhenIdle(this.rooms);
+            // Banner xe nằm dưới màn hình đầu: hiện xe dự phòng trước, có dữ liệu từ API thì đổi sang xe đầu tiên thật
+            K.loadBikes().then(() => { this.bike = K.bikes[0]; });
         },
         beforeUnmount() {
             window.removeEventListener('keydown', this.onKeydown);

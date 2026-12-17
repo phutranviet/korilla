@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin - Quản lý xe thuê</title>
+    <link rel="icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./css/admin.css">
+    <script defer src="./js/vendor/vue.global.prod.min.js"></script>
+    <script defer src="./js/config.js"></script>
+    <script defer src="./js/bikes.js"></script>
+    <script defer src="./js/admin.js"></script>
+</head>
+<body>
+<div id="admin" v-cloak>
+
+    <!-- Đăng nhập -->
+    <form v-if="!authed" class="login" @submit.prevent="login">
+        <h1>Quản lý xe thuê</h1>
+        <input type="password" v-model="password" placeholder="Mật khẩu admin" autocomplete="current-password" autofocus>
+        <button class="btn primary" :disabled="busy || !password">{{ busy ? 'Đang kiểm tra...' : 'Đăng nhập' }}</button>
+        <p class="err" v-if="error">{{ error }}</p>
+    </form>
+
+    <template v-else>
+        <header class="topbar">
+            <h1>Quản lý xe thuê <small>({{ bikes.length }} xe)</small></h1>
+            <div>
+                <a class="btn" href="./bikes.html" target="_blank" rel="noopener">Xem trang xe</a>
+                <button class="btn" @click="logout">Đăng xuất</button>
+            </div>
+        </header>
+
+        <p v-if="seeded" class="note">Chưa có dữ liệu trên server, đang hiện xe mẫu từ code. Bấm <b>Lưu tất cả</b> để đưa lên server.</p>
+        <p v-if="loading">Đang tải...</p>
+
+        <main class="list">
+            <section class="bike" v-for="(b, bi) in bikes" :key="b.id">
+                <div class="bike-head">
+                    <h2>{{ b.name || 'Xe mới' }}</h2>
+                    <div class="row-btns">
+                        <button class="btn sm" :disabled="bi === 0" @click="moveBike(bi, -1)" title="Đưa lên">&uarr;</button>
+                        <button class="btn sm" :disabled="bi === bikes.length - 1" @click="moveBike(bi, 1)" title="Đưa xuống">&darr;</button>
+                        <button class="btn sm danger" @click="removeBike(bi)">Xóa xe</button>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <label>Tên xe<input v-model="b.name" maxlength="80" placeholder="Honda PCX"></label>
+                    <label>Giá / ngày (VND)<input type="number" min="0" step="1000" v-model.number="b.priceDay"></label>
+                    <label>Giá / tháng (VND)<input type="number" min="0" step="1000" v-model.number="b.priceMonth"></label>
+                    <label>Tên chủ xe<input v-model="b.owner.name" maxlength="60"></label>
+                    <label>SĐT / WhatsApp chủ xe<input v-model="b.owner.phone" maxlength="20" inputmode="tel"></label>
+                </div>
+
+                <h3>Mô tả</h3>
+                <div class="tabs">
+                    <button v-for="l in langs" :key="l.code" type="button" :class="{ on: tab[b.id] === l.code || (!tab[b.id] && l.code === 'vi') }" @click="tab[b.id] = l.code">
+                        {{ l.label }}<i v-if="filled(b, l.code)"> &#10003;</i>
+                    </button>
+                </div>
+                <div class="grid one" v-for="l in [langOf(b)]" :key="l">
+                    <label>Loại xe<input v-model="b.text[l].type" maxlength="60" placeholder="Xe tay ga"></label>
+                    <label>Mô tả<textarea rows="3" v-model="b.text[l].desc" maxlength="600"></textarea></label>
+                    <label>Đặc điểm (mỗi dòng một ý)<textarea rows="3" v-model="b.text[l].featuresText"></textarea></label>
+                    <p class="hint">Chỉ cần điền Tiếng Việt và English. Ngôn ngữ nào để trống sẽ hiện bằng English.</p>
+                </div>
+
+                <h3>Hình ảnh <small>(ảnh đầu tiên là ảnh đại diện, hiện ở trang chủ)</small></h3>
+                <div class="imgs">
+                    <figure v-for="(u, ii) in b.images" :key="u">
+                        <img :src="thumb(u)" alt="" loading="lazy">
+                        <span class="cover" v-if="ii === 0">Đại diện</span>
+                        <div class="row-btns">
+                            <button class="btn sm" :disabled="ii === 0" @click="moveImg(b, ii, -1)">&larr;</button>
+                            <button class="btn sm" :disabled="ii === b.images.length - 1" @click="moveImg(b, ii, 1)">&rarr;</button>
+                            <button class="btn sm danger" @click="b.images.splice(ii, 1)">&times;</button>
+                        </div>
+                    </figure>
+                    <label class="add-img">
+                        <span>{{ uploading[b.id] || '+ Thêm ảnh' }}</span>
+                        <input type="file" accept="image/*" multiple :disabled="!!uploading[b.id]" @change="addImages(b, $event)">
+                    </label>
+                </div>
+            </section>
+        </main>
+
+        <button class="btn" @click="addBike">+ Thêm xe mới</button>
+
+        <div class="savebar">
+            <span class="err" v-if="error">{{ error }}</span>
+            <span class="ok" v-else-if="message">{{ message }}</span>
+            <span v-else-if="dirty">Có thay đổi chưa lưu</span>
+            <button class="btn primary" :disabled="busy || !dirty" @click="save">{{ busy ? 'Đang lưu...' : 'Lưu tất cả' }}</button>
+        </div>
+    </template>
+</div>
+</body>
+</html>

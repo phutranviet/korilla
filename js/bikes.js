@@ -1,7 +1,7 @@
 /*
- * Dữ liệu xe cho thuê. Thêm xe mới = thêm 1 object vào mảng này.
- * Ảnh: chạy `python scripts/optimize-bike-images.py <thư_mục_ảnh> <prefix>` rồi dán danh sách ảnh vào `images`.
- * Mỗi ảnh có sẵn <name>.webp (nét nhất, dùng khi bấm xem lớn), <name>-md.webp (ảnh chính trên trang) và <name>-thumb.webp (ảnh nhỏ).
+ * Dữ liệu xe cho thuê. Dữ liệu thật được quản lý ở trang /admin.html (lưu trên Vercel Blob, lấy qua /api/bikes).
+ * Mảng dưới đây chỉ là DỰ PHÒNG: dùng khi API chưa cấu hình hoặc bị lỗi, và làm dữ liệu mẫu lần đầu cho trang admin.
+ * Mỗi ảnh có <name>.webp (nét nhất, dùng khi bấm xem lớn), <name>-md.webp (ảnh chính) và <name>-thumb.webp (ảnh nhỏ).
  */
 window.Korallia = window.Korallia || {};
 
@@ -35,3 +35,18 @@ Korallia.bikes = [
         }
     }
 ];
+
+/*
+ * Lấy danh sách xe từ API trước khi dựng trang. Quá 3 giây hoặc lỗi -> dùng mảng dự phòng ở trên.
+ * Trả về Promise (luôn resolve) để trang chờ rồi mới mount.
+ */
+Korallia.fallbackBikes = Korallia.bikes;
+Korallia.loadBikes = function () {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = setTimeout(() => ctrl && ctrl.abort(), 3000);
+    return fetch('/api/bikes', ctrl ? { signal: ctrl.signal } : undefined)
+        .then(r => r.ok ? r.json() : [])
+        .then(list => { if (Array.isArray(list) && list.length) Korallia.bikes = list; })
+        .catch(() => {})
+        .then(() => clearTimeout(timer));
+};
