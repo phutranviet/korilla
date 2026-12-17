@@ -10,7 +10,7 @@ Korilla.components.AppFooter = {
                 <p id="contact">{{ $t('hotline') }}: <a class="footer-tel" :href="'tel:' + cfg.hotline">{{ cfg.hotline }}</a></p>
                 <p>{{ $t('hotlineBike') }}: <a class="footer-tel" :href="'tel:' + cfg.bikeHotline">{{ cfg.bikeHotline }}</a></p>
                 <p>Email: {{ cfg.email }}</p>
-                <p>{{ $t('address') }}: {{ cfg.address[0] }}<br>{{ cfg.address[1] }}</p>
+                <p>{{ $t('address') }}: {{ cfg.address }}</p>
             </div>
 
             <social-links :whatsapp="whatsapp"></social-links>
