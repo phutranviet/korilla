@@ -9,7 +9,7 @@ Korilla.components.RoomCard = {
     template: `
         <div class="room-card" @click="$emit('open', room.id)"
              @pointerenter="$emit('warm', room)" @touchstart.passive="$emit('warm', room)" @focusin="$emit('warm', room)">
-            <img class="card-img" alt="korallia apartment da nang" decoding="async"
+            <img class="card-img" :alt="room.title + ' - ' + text.type + ' - Korallia Da Nang'" decoding="async"
                  :src="img.src" :srcset="img.srcset" :sizes="img.sizes"
                  :loading="priority ? 'eager' : 'lazy'" :fetchpriority="priority ? 'high' : null">
             <div class="card-info">

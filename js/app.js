@@ -8,6 +8,7 @@
                 cfg: K.config,
                 rooms: K.rooms,
                 bike: K.bikes[0],
+                videos: K.videos,
                 selectedId: null,
                 layer: null
             };

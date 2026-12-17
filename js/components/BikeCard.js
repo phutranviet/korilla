@@ -12,7 +12,7 @@ Korilla.components.BikeCard = {
                 <div class="bike-stage" tabindex="0" @keydown.left.prevent="step(-1)" @keydown.right.prevent="step(1)"
                      @touchstart.passive="touchStart" @touchend.passive="touchEnd">
                     <img class="bike-bg" :src="md(bike.images[index])" alt="" aria-hidden="true">
-                    <img class="bike-main zoomable" :src="md(bike.images[index])" :alt="bike.name" decoding="async" @click="zoom"
+                    <img class="bike-main zoomable" :src="md(bike.images[index])" :alt="bike.name + ' for rent in Da Nang - ' + (index + 1)" decoding="async" @click="zoom"
                          :loading="priority && index === 0 ? 'eager' : 'lazy'" :fetchpriority="priority && index === 0 ? 'high' : null">
                     <button type="button" class="bike-nav prev" :aria-label="$t('prev')" @click="step(-1)">&#8249;</button>
                     <button type="button" class="bike-nav next" :aria-label="$t('next')" @click="step(1)">&#8250;</button>

@@ -13,7 +13,7 @@ Korilla.components.RoomModal = {
                 <div class="modal-body">
                     <div class="modal-gallery">
                         <img v-for="(img, i) in gallery" :key="img.src" :src="img.src" :srcset="img.srcset" :sizes="img.sizes"
-                             alt="korallia apartment da nang" decoding="async" :loading="i === 0 ? 'eager' : 'lazy'"
+                             :alt="room.title + ' - Korallia Da Nang - ' + (i + 1)" decoding="async" :loading="i === 0 ? 'eager' : 'lazy'"
                              class="zoomable" @click="zoom(i)">
                     </div>
                     <div class="modal-details">

@@ -11,7 +11,8 @@
         'room-modal': 'RoomModal',
         'bike-card': 'BikeCard',
         'whatsapp-button': 'WhatsappButton',
-        lightbox: 'Lightbox'
+        lightbox: 'Lightbox',
+        'video-card': 'VideoCard'
     };
 
     K.mountPage = function (options) {

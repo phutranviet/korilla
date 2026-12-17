@@ -4,7 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Korallia Apartment - Luxury Apartments &amp; Penthouse in Da Nang</title>
+    <title>Korallia Apartment Da Nang | Luxury Apartments &amp; Penthouse</title>
+    <meta name="description" content="Luxury penthouse, studio and 2-bedroom apartments for rent in Da Nang. Fully furnished, balcony and BBQ. 107 Doan Khue, Hoa Cuong Ward. Call 0905396699.">
+    <meta name="keywords" content="Korallia Apartment, Da Nang apartment for rent, penthouse Da Nang, studio apartment Da Nang, serviced apartment Da Nang, Hoa Cuong, Doan Khue, căn hộ Đà Nẵng, thuê căn hộ Đà Nẵng, apartment rental Vietnam">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="canonical" href="https://korallia-apartment.vercel.app/">
+
+    <!-- Open Graph (Facebook, Zalo, Messenger...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Korallia Apartment">
+    <meta property="og:title" content="Korallia Apartment Da Nang | Luxury Apartments &amp; Penthouse">
+    <meta property="og:description" content="Luxury penthouse, studio and 2-bedroom apartments for rent in Da Nang. Fully furnished, balcony and BBQ. 107 Doan Khue, Hoa Cuong Ward. Call 0905396699.">
+    <meta property="og:url" content="https://korallia-apartment.vercel.app/">
+    <meta property="og:image" content="https://korallia-apartment.vercel.app/images/og/og-home.jpg">
+    <meta property="og:image:alt" content="Bright furnished living room at Korallia Apartment in Da Nang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="vi_VN">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="uk_UA">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Korallia Apartment Da Nang | Luxury Apartments &amp; Penthouse">
+    <meta name="twitter:description" content="Luxury penthouse, studio and 2-bedroom apartments for rent in Da Nang. Fully furnished, balcony and BBQ. 107 Doan Khue, Hoa Cuong Ward. Call 0905396699.">
+    <meta name="twitter:image" content="https://korallia-apartment.vercel.app/images/og/og-home.jpg">
+
+    <!-- Dữ liệu có cấu trúc (schema.org) cho Google -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "@id": "https://korallia-apartment.vercel.app/#business",
+  "name": "Korallia Apartment",
+  "description": "Luxury penthouse, studio and 2-bedroom apartments for rent in Da Nang, Vietnam. Fully furnished with balcony and BBQ area.",
+  "url": "https://korallia-apartment.vercel.app/",
+  "telephone": "+84905396699",
+  "email": "trinhtran0311@gmail.com",
+  "image": [
+    "https://korallia-apartment.vercel.app/images/og/og-home.jpg",
+    "https://korallia-apartment.vercel.app/images/apartments/korallia-apartment-danang-penh.webp",
+    "https://korallia-apartment.vercel.app/images/apartments/korallia-apartment-danang-1PN.webp",
+    "https://korallia-apartment.vercel.app/images/apartments/korallia-apartment-danang-2PN1.webp"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "107 Doan Khue, Hoa Cuong Ward",
+    "addressLocality": "Da Nang",
+    "addressCountry": "VN"
+  },
+  "foundingDate": "2025",
+  "availableLanguage": [
+    "English",
+    "Vietnamese",
+    "Japanese",
+    "Korean",
+    "Russian",
+    "Ukrainian"
+  ],
+  "sameAs": [
+    "https://www.instagram.com/cyriltran/",
+    "https://www.tiktok.com/@thuctrinh311?lang=en-GB",
+    "https://www.facebook.com/profile.php?id=61551523198561",
+    "https://zalo.me/0905396699"
+  ]
+}
+    </script>
     <!-- Chọn theme (sáng/tối) trước khi vẽ trang để không bị nháy: ưu tiên lựa chọn đã lưu, không thì theo hệ thống -->
     <script>
         (function () {
@@ -38,6 +105,7 @@
     <script defer src="./js/locales.js"></script>
     <script defer src="./js/rooms.js"></script>
     <script defer src="./js/bikes.js"></script>
+    <script defer src="./js/videos.js"></script>
     <script defer src="./js/images.js"></script>
     <script defer src="./js/layers.js"></script>
     <script defer src="./js/i18n.js"></script>
@@ -48,6 +116,7 @@
     <script defer src="./js/components/ThemeToggle.js"></script>
     <script defer src="./js/components/AppHeader.js"></script>
     <script defer src="./js/components/AppFooter.js"></script>
+    <script defer src="./js/components/VideoCard.js"></script>
     <script defer src="./js/components/RoomCard.js"></script>
     <script defer src="./js/components/RoomModal.js"></script>
     <script defer src="./js/core.js"></script>
@@ -55,6 +124,13 @@
 </head>
 
 <body>
+    <noscript>
+        <h1>Korallia Apartment - Luxury Apartments &amp; Penthouse in Da Nang</h1>
+        <p>Luxury penthouse, studio and 2-bedroom apartments for rent in Da Nang, Vietnam.</p>
+        <p>Apartment hotline: 0905396699 | Bike rental hotline: 0943883443 | Email: trinhtran0311@gmail.com</p>
+        <p>Address: 107 Doan Khue, Hoa Cuong Ward, Da Nang, Viet Nam</p>
+        <p>Please enable JavaScript to view rooms and photos.</p>
+    </noscript>
     <div id="app" v-cloak>
         <app-header active="rooms"></app-header>
 
@@ -79,6 +155,15 @@
                     @open="openRoom" @warm="warmRoom"></room-card>
             </div>
         </div>
+
+        <!-- Video giới thiệu căn hộ -->
+        <section class="container tour" id="tour">
+            <h2 class="section-title">{{ $t('tourTitle') }}</h2>
+            <p class="section-desc">{{ $t('tourDesc') }}</p>
+            <div class="video-grid">
+                <video-card v-for="v in videos" :key="v.id" :video="v"></video-card>
+            </div>
+        </section>
 
         <!-- Banner dẫn sang trang thuê xe -->
         <section class="container bike-promo-wrap">

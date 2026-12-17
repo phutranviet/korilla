@@ -52,7 +52,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 10px;
+    scroll-padding-top: 90px; /* chừa chỗ cho header dính phía trên khi nhảy tới #anchor */
     -webkit-text-size-adjust: 100%;
 }
 
@@ -334,6 +334,34 @@ header {
 
 .card-btn:hover { background: var(--btn-hover-bg); color: var(--btn-hover-text); border-color: var(--btn-hover-bg); }
 
+/* ===== VIDEO GIỚI THIỆU ===== */
+.tour { margin-bottom: 40px; }
+.section-desc { text-align: center; color: var(--muted); margin: -24px auto 32px; max-width: 640px; line-height: 1.5; }
+
+.video-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.video-card { margin: 0; min-width: 0; }
+.video-card.landscape { flex: 1 1 0; max-width: 780px; }
+.video-card.portrait { flex: 0 0 auto; width: min(100%, 300px); }
+
+.video-card video {
+    display: block;
+    width: 100%;
+    background: #000;
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    object-fit: contain;
+}
+.video-card.landscape video { aspect-ratio: 16 / 9; }
+.video-card.portrait video { aspect-ratio: 9 / 16; }
+
+.video-card figcaption { margin-top: 10px; text-align: center; font-size: 0.9rem; color: var(--muted); }
+
 /* ===== BANNER THUÊ XE (trang chủ) ===== */
 .bike-promo-wrap { margin-top: 0; }
 
@@ -610,11 +638,17 @@ footer {
 }
 
 @media (max-width: 768px) {
+    html { scroll-padding-top: 130px; }
     header { padding: 10px 16px; flex-wrap: wrap; }
     .logo { font-size: 1.3rem; order: 1; }
     .header-actions { order: 2; margin-left: auto; }
     .main-nav { order: 3; width: 100%; justify-content: center; margin: 0; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .main-nav a { padding: 7px 14px; }
+
+    .video-grid { flex-direction: column; gap: 28px; }
+    .video-card.landscape { flex: none; width: 100%; max-width: none; }
+    .video-card.portrait { width: min(100%, 320px); }
+    .section-desc { margin: -12px auto 24px; padding: 0 4px; }
 
     .bike-promo { flex-direction: column; }
     .bike-promo-imglink { flex: none; max-width: none; width: 100%; align-self: stretch; }
