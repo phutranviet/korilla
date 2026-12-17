@@ -134,6 +134,12 @@
     <script defer src="./js/components/RoomModal.js"></script>
     <script defer src="./js/core.js"></script>
     <script defer src="./js/app.js"></script>
+    <style>
+        /* Critical: ẩn mọi thứ chưa được Vue render (inline để không phụ thuộc cache CSS cũ) */
+        [v-cloak] :where(h1,h2,h3,h4,p,a,button,span,li,strong,em,b,figcaption,select,label,small,time,div), [v-cloak] .container, [v-cloak] footer{visibility:hidden}
+        [v-cloak] app-header{display:block;min-height:69px;background:#1a1a1a}
+        @media (max-width:768px){[v-cloak] app-header{min-height:112px}}
+    </style>
 </head>
 
 <body>
