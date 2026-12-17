@@ -31,8 +31,6 @@
         },
         mounted() {
             window.addEventListener('keydown', this.onKeydown);
-            // Chỉ có 1 xe thì mở thẳng chi tiết cho đỡ thêm một bước bấm
-            if (this.bikes.length === 1) this.selectedId = this.bikes[0].id;
         },
         beforeUnmount() { window.removeEventListener('keydown', this.onKeydown); }
     }));

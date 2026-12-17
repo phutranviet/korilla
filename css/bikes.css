@@ -153,13 +153,16 @@
 
 /* ===== LƯỚI XE (gọn, bấm để xem chi tiết) ===== */
 .bike-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    /* flex + justify-content: center để 1-2 xe vẫn nằm giữa trang, nhiều xe thì xuống hàng đều */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
     margin-top: 40px;
 }
 
 .bike-tile {
+    width: min(320px, 100%);
     display: flex;
     flex-direction: column;
     background: var(--surface);
@@ -196,10 +199,12 @@
 .price-note { color: var(--muted); font-size: 0.78rem; }
 
 @media (max-width: 600px) {
-    .bike-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .bike-grid { gap: 12px; margin-top: 24px; }
+    .bike-tile { width: calc(50% - 6px); }
+    .bike-tile:only-child { width: min(360px, 100%); } /* 1 xe: thẻ đầy đủ, nằm giữa */
     .tile-info { padding: 10px 12px 12px; }
     .tile-name { font-size: 1.02rem; }
     .tile-prices { grid-template-columns: 1fr; gap: 6px; }
     .tile-more { font-size: 0.82rem; }
 }
-@media (max-width: 380px) { .bike-grid { grid-template-columns: 1fr; } }
+@media (max-width: 380px) { .bike-tile { width: 100%; } }
