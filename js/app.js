@@ -8,7 +8,8 @@
                 cfg: K.config,
                 rooms: K.rooms,
                 bike: K.bikes[0],
-                selectedId: null
+                selectedId: null,
+                layer: null
             };
         },
         computed: {
@@ -21,6 +22,13 @@
             // Chặn cuộn trang chính khi modal mở
             selectedRoom(room) {
                 document.body.style.overflow = room ? 'hidden' : 'auto';
+                // Thêm vào lịch sử để nút Back/vuốt Back trên điện thoại đóng modal thay vì rời trang
+                if (room) {
+                    this.layer = K.layers.open(() => { this.layer = null; this.selectedId = null; });
+                } else if (this.layer) {
+                    K.layers.release(this.layer);
+                    this.layer = null;
+                }
             }
         },
         methods: {

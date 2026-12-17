@@ -26,8 +26,8 @@ Korilla.bikes = [
             './images/bikes/pcx-10.webp'
         ],
         text: {
-            vi: { type: 'Xe tay ga', desc: 'Xe tay ga Honda PCX màu trắng cho thuê tại Đà Nẵng.', features: ['Xe tay ga', 'Màu trắng', 'Thuê theo ngày hoặc tháng'] },
-            en: { type: 'Scooter', desc: 'White Honda PCX scooter available for rent in Da Nang.', features: ['Automatic scooter', 'White', 'Daily & monthly rental'] },
+            vi: { type: 'Xe tay ga', desc: 'Xe tay ga Honda PCX màu trắng cho thuê tại Đà\u00A0Nẵng.', features: ['Xe tay ga', 'Màu trắng', 'Thuê theo ngày hoặc tháng'] },
+            en: { type: 'Scooter', desc: 'White Honda PCX scooter available for rent in Da\u00A0Nang.', features: ['Automatic scooter', 'White', 'Daily & monthly rental'] },
             ja: { type: 'スクーター', desc: 'ダナンでレンタルできる、白のホンダPCXスクーター。', features: ['オートマチック', 'ホワイト', '日貸し・月貸し対応'] },
             ko: { type: '스쿠터', desc: '다낭에서 대여할 수 있는 화이트 혼다 PCX 스쿠터.', features: ['자동 변속', '화이트', '일 단위·월 단위 대여'] },
             ru: { type: 'Скутер', desc: 'Белый скутер Honda PCX в аренду в Дананге.', features: ['Автомат', 'Белый', 'Аренда на день и на месяц'] },

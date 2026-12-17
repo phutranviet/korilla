@@ -8,7 +8,8 @@ Korilla.config = {
     bikeHotline: '0943883443', // số thuê xe (chủ xe: Rich), dùng cho footer + trang xe
     whatsapp: '0905396699', // WhatsApp của căn hộ (số VN dạng 0xxx, tự đổi sang +84)
     email: 'trinhtran0311@gmail.com',
-    address: ['107 Doan Khue, Hoa Cuong Ward, Da Nang', 'Viet Nam'],
+    // Dùng khoảng trắng không ngắt (\u00A0) để các cụm như "Da Nang", "Viet Nam" không bị tách dòng trên mobile
+    address: ['107\u00A0Doan\u00A0Khue, Hoa\u00A0Cuong\u00A0Ward, Da\u00A0Nang', 'Viet\u00A0Nam'],
     // Năm thành lập, hiển thị "Est. 2025" ở footer
     foundedYear: 2025,
 

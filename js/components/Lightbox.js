@@ -22,7 +22,7 @@ Korilla.components.Lightbox = {
             <span v-if="many" class="lb-counter">{{ s.index + 1 }} / {{ s.images.length }}</span>
         </div>
     `,
-    data() { return { s: Korilla.lightbox, touchX: null, prevOverflow: '' }; },
+    data() { return { s: Korilla.lightbox, touchX: null, prevOverflow: '', layer: null }; },
     computed: {
         many() { return this.s.images.length > 1; }
     },
@@ -51,8 +51,15 @@ Korilla.components.Lightbox = {
     watch: {
         's.open'(open) {
             // Khóa cuộn trang khi mở, trả lại trạng thái cũ khi đóng (modal phòng phía dưới vẫn giữ khóa của nó)
-            if (open) { this.prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; }
-            else document.body.style.overflow = this.prevOverflow;
+            if (open) {
+                this.prevOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+                // Nút Back / vuốt Back trên điện thoại đóng ảnh lớn
+                this.layer = Korilla.layers.open(() => { this.layer = null; this.s.open = false; });
+            } else {
+                document.body.style.overflow = this.prevOverflow;
+                if (this.layer) { Korilla.layers.release(this.layer); this.layer = null; }
+            }
         },
         's.index'(i) {
             // Tải trước ảnh kế bên

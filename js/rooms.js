@@ -14,12 +14,12 @@ Korilla.rooms = [
         text: {
             vi: {
                 type: 'Penthouse',
-                desc: 'Căn Penthouse với tầm nhìn toàn cảnh thành phố Đà Nẵng.',
+                desc: 'Căn Penthouse với tầm nhìn toàn cảnh thành phố Đà\u00A0Nẵng.',
                 features: ['2 Phòng ngủ', '84m2', 'Ban công', 'BBQ', 'Full nội thất']
             },
             en: {
                 type: 'Penthouse',
-                desc: 'Luxury penthouse with panoramic views of Da Nang City.',
+                desc: 'Luxury penthouse with panoramic views of Da\u00A0Nang City.',
                 features: ['2 Bedrooms', '84m²', 'Balcony', 'BBQ Area', 'Fully Furnished']
             },
             ja: {
