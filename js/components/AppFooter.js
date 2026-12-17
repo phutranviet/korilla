@@ -1,7 +1,7 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /* Footer dùng chung. Slot mặc định: thêm dòng thông tin liên hệ riêng của từng trang. */
-Korilla.components.AppFooter = {
+Korallia.components.AppFooter = {
     props: { whatsapp: { type: String, default: '' } },
     template: `
         <footer>
@@ -18,5 +18,5 @@ Korilla.components.AppFooter = {
             <p class="copyright">&copy; {{ cfg.brandFull }}. {{ $t('est', { year: cfg.foundedYear }) }} {{ $t('rights') }}</p>
         </footer>
     `,
-    data() { return { cfg: Korilla.config }; }
+    data() { return { cfg: Korallia.config }; }
 };

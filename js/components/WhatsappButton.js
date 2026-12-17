@@ -1,7 +1,7 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /* Nút WhatsApp màu xanh. Prop phone: số dạng 0xxx (tự đổi sang +84). */
-Korilla.components.WhatsappButton = {
+Korallia.components.WhatsappButton = {
     props: { phone: { type: String, required: true } },
     template: `
         <a class="btn-wa" :href="href" target="_blank" rel="noopener">
@@ -10,7 +10,7 @@ Korilla.components.WhatsappButton = {
         </a>
     `,
     computed: {
-        href() { return Korilla.waLink(this.phone); },
-        icon() { return Korilla.config.whatsappIcon; }
+        href() { return Korallia.waLink(this.phone); },
+        icon() { return Korallia.config.whatsappIcon; }
     }
 };

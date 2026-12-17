@@ -1,14 +1,14 @@
 /* i18n tối giản: ngôn ngữ hiện tại là reactive, mọi template gọi $t('key') sẽ tự cập nhật khi đổi ngôn ngữ. */
 (function () {
     const { ref } = Vue;
-    const K = window.Korilla;
+    const K = window.Korallia;
 
     const SUPPORTED = Object.keys(K.langNames);
     const DEFAULT_LANG = 'en';
-    const STORAGE_KEY = 'korilla-lang';
+    const STORAGE_KEY = 'korallia-lang';
 
     function readStored() {
-        try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+        try { return localStorage.getItem(STORAGE_KEY) || localStorage.getItem('korilla-lang'); /* khóa cũ: giữ lựa chọn đã lưu */ } catch (e) { return null; }
     }
 
     const lang = ref(SUPPORTED.includes(readStored()) ? readStored() : DEFAULT_LANG);

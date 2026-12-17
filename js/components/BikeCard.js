@@ -1,7 +1,7 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /* Thẻ xe cho thuê: gallery (ảnh chính + dải ảnh nhỏ, vuốt/phím mũi tên) + giá + nút gọi chủ xe */
-Korilla.components.BikeCard = {
+Korallia.components.BikeCard = {
     props: {
         bike: { type: Object, required: true },
         priority: { type: Boolean, default: false } // xe đầu tiên: tải ảnh chính ngay
@@ -57,12 +57,12 @@ Korilla.components.BikeCard = {
     `,
     data() { return { index: 0, touchX: null }; },
     computed: {
-        text() { return Korilla.i18n.roomText(this.bike); }
+        text() { return Korallia.i18n.roomText(this.bike); }
     },
     methods: {
         md(src) { return src.replace(/\.webp$/, '-md.webp'); },
         thumb(src) { return src.replace(/\.webp$/, '-thumb.webp'); },
-        zoom() { Korilla.openLightbox(this.bike.images, this.index, i => this.go(i)); },
+        zoom() { Korallia.openLightbox(this.bike.images, this.index, i => this.go(i)); },
         go(i) {
             const n = this.bike.images.length;
             this.index = (i + n) % n;

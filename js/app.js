@@ -1,6 +1,6 @@
 /* Trang chủ: danh sách phòng + modal chi tiết */
 (function () {
-    const K = window.Korilla;
+    const K = window.Korallia;
 
     K.mountPage({
         data() {

@@ -1,5 +1,5 @@
 /* Helper ảnh responsive: mỗi ảnh có sẵn name-400w.webp, name-800w.webp và bản đầy đủ (1600w) là name.webp */
-window.Korilla = window.Korilla || {};
+window.Korallia = window.Korallia || {};
 
 (function () {
     const CARD_SIZES = '(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 400px';
@@ -47,5 +47,5 @@ window.Korilla = window.Korilla || {};
         }, { once: true });
     }
 
-    Korilla.img = { srcset, cardAttrs, galleryAttrs, warm, warmAllWhenIdle };
+    Korallia.img = { srcset, cardAttrs, galleryAttrs, warm, warmAllWhenIdle };
 })();

@@ -1,7 +1,7 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /* Icon mạng xã hội. Prop whatsapp: số WhatsApp hiển thị (mặc định = số căn hộ; trang xe truyền số chủ xe). */
-Korilla.components.SocialLinks = {
+Korallia.components.SocialLinks = {
     props: { whatsapp: { type: String, default: '' } },
     template: `
         <div class="social-list">
@@ -19,10 +19,10 @@ Korilla.components.SocialLinks = {
     `,
     computed: {
         links() {
-            const cfg = Korilla.config;
+            const cfg = Korallia.config;
             const wa = {
                 key: 'wa', label: 'WhatsApp',
-                href: Korilla.waLink(this.whatsapp || cfg.whatsapp),
+                href: Korallia.waLink(this.whatsapp || cfg.whatsapp),
                 icon: cfg.whatsappIcon
             };
             return [...cfg.social, wa];

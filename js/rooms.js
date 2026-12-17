@@ -1,7 +1,7 @@
 /* Dữ liệu phòng. Ảnh + tên phòng dùng chung, phần chữ (type/desc/features) theo từng ngôn ngữ. */
-window.Korilla = window.Korilla || {};
+window.Korallia = window.Korallia || {};
 
-Korilla.rooms = [
+Korallia.rooms = [
     {
         id: 1,
         title: 'Korallia Penthouse',

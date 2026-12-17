@@ -3,15 +3,15 @@
  * Ảnh: chạy `python scripts/optimize-bike-images.py <thư_mục_ảnh> <prefix>` rồi dán danh sách ảnh vào `images`.
  * Mỗi ảnh có sẵn <name>.webp (nét nhất, dùng khi bấm xem lớn), <name>-md.webp (ảnh chính trên trang) và <name>-thumb.webp (ảnh nhỏ).
  */
-window.Korilla = window.Korilla || {};
+window.Korallia = window.Korallia || {};
 
-Korilla.bikes = [
+Korallia.bikes = [
     {
         id: 'pcx',
         name: 'Honda PCX',
         priceDay: 120000,      // VND / ngày
         priceMonth: 2400000,   // VND / tháng
-        owner: { name: 'Rich', phone: Korilla.config.bikeHotline, whatsapp: Korilla.config.bikeHotline },
+        owner: { name: 'Rich', phone: Korallia.config.bikeHotline, whatsapp: Korallia.config.bikeHotline },
         // Ảnh đầu tiên = ảnh đại diện (banner trang chủ + ảnh chính): chọn ảnh ngang thấy trọn xe
         images: [
             './images/bikes/pcx-03.webp',

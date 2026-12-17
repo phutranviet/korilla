@@ -2,10 +2,10 @@
  * Gắn các lớp phủ (modal phòng, ảnh lớn) vào lịch sử trình duyệt.
  * Nhờ vậy nút Back / vuốt cạnh màn hình của điện thoại sẽ ĐÓNG lớp phủ đang mở thay vì quay về trang trước.
  *
- *   const id = Korilla.layers.open(() => { ...đóng lớp phủ... });   // khi mở
- *   Korilla.layers.release(id);                                      // khi người dùng tự đóng bằng nút X / Esc / bấm nền
+ *   const id = Korallia.layers.open(() => { ...đóng lớp phủ... });   // khi mở
+ *   Korallia.layers.release(id);                                      // khi người dùng tự đóng bằng nút X / Esc / bấm nền
  */
-window.Korilla = window.Korilla || {};
+window.Korallia = window.Korallia || {};
 
 (function () {
     const stack = [];   // các lớp đang mở (lớp trên cùng ở cuối)
@@ -15,7 +15,7 @@ window.Korilla = window.Korilla || {};
     function open(close) {
         const id = ++seq;
         stack.push({ id, close });
-        history.pushState({ korillaLayer: id }, '');
+        history.pushState({ koralliaLayer: id }, '');
         return id;
     }
 
@@ -33,5 +33,5 @@ window.Korilla = window.Korilla || {};
         if (top) top.close(); // người dùng bấm Back: đóng lớp phủ trên cùng
     });
 
-    Korilla.layers = { open, release };
+    Korallia.layers = { open, release };
 })();

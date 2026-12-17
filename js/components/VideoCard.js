@@ -1,10 +1,10 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /*
  * Thẻ video: chỉ hiện ảnh bìa, KHÔNG tải video cho tới khi người dùng bấm phát (preload="none").
  * Ảnh bìa cũng chỉ tải khi thẻ gần vào màn hình. Phát video này thì tự dừng video kia.
  */
-Korilla.components.VideoCard = {
+Korallia.components.VideoCard = {
     props: { video: { type: Object, required: true } },
     template: `
         <figure class="video-card" :class="video.orientation">

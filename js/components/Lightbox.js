@@ -1,17 +1,17 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /*
  * Xem ảnh toàn màn hình: bấm ảnh để mở. Vuốt trái/phải (hoặc nút/phím ← →) để đổi ảnh, Esc / nút X / bấm nền để đóng.
  * Trên điện thoại có thể chụm 2 ngón để phóng to.
- * Dùng: Korilla.openLightbox(danhSachAnh, viTriBatDau, (i) => {...callback khi đổi ảnh})
+ * Dùng: Korallia.openLightbox(danhSachAnh, viTriBatDau, (i) => {...callback khi đổi ảnh})
  */
-Korilla.lightbox = Vue.reactive({ open: false, images: [], index: 0, onChange: null });
+Korallia.lightbox = Vue.reactive({ open: false, images: [], index: 0, onChange: null });
 
-Korilla.openLightbox = function (images, index, onChange) {
-    Object.assign(Korilla.lightbox, { open: true, images, index: index || 0, onChange: onChange || null });
+Korallia.openLightbox = function (images, index, onChange) {
+    Object.assign(Korallia.lightbox, { open: true, images, index: index || 0, onChange: onChange || null });
 };
 
-Korilla.components.Lightbox = {
+Korallia.components.Lightbox = {
     template: `
         <div v-if="s.open" class="lightbox" role="dialog" aria-modal="true" @click.self="close"
              @touchstart.passive="touchStart" @touchend.passive="touchEnd">
@@ -22,7 +22,7 @@ Korilla.components.Lightbox = {
             <span v-if="many" class="lb-counter">{{ s.index + 1 }} / {{ s.images.length }}</span>
         </div>
     `,
-    data() { return { s: Korilla.lightbox, touchX: null, prevOverflow: '', layer: null }; },
+    data() { return { s: Korallia.lightbox, touchX: null, prevOverflow: '', layer: null }; },
     computed: {
         many() { return this.s.images.length > 1; }
     },
@@ -55,10 +55,10 @@ Korilla.components.Lightbox = {
                 this.prevOverflow = document.body.style.overflow;
                 document.body.style.overflow = 'hidden';
                 // Nút Back / vuốt Back trên điện thoại đóng ảnh lớn
-                this.layer = Korilla.layers.open(() => { this.layer = null; this.s.open = false; });
+                this.layer = Korallia.layers.open(() => { this.layer = null; this.s.open = false; });
             } else {
                 document.body.style.overflow = this.prevOverflow;
-                if (this.layer) { Korilla.layers.release(this.layer); this.layer = null; }
+                if (this.layer) { Korallia.layers.release(this.layer); this.layer = null; }
             }
         },
         's.index'(i) {

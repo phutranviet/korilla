@@ -76,7 +76,7 @@
     <script>
         (function () {
             try {
-                var t = localStorage.getItem('korilla-theme');
+                var t = localStorage.getItem('korallia-theme') || localStorage.getItem('korilla-theme');
                 if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
                 document.documentElement.setAttribute('data-theme', t);
             } catch (e) { }
@@ -128,7 +128,7 @@
         <h1>Korallia Apartment - Luxury Apartments &amp; Penthouse in Da Nang</h1>
         <p>Luxury penthouse, studio and 2-bedroom apartments for rent in Da Nang, Vietnam.</p>
         <p>Apartment hotline: 0905396699 | Bike rental hotline: 0943883443 | Email: trinhtran0311@gmail.com</p>
-        <p>Address: 107 Doan Khue, Hoa Cuong Ward, Da Nang, Viet Nam</p>
+        <p>Address: 107 Doan Khue, Hoa Cuong Ward, Da Nang, Vietnam</p>
         <p>Please enable JavaScript to view rooms and photos.</p>
     </noscript>
     <div id="app" v-cloak>

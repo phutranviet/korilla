@@ -1,7 +1,7 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /* Header dùng chung cho mọi trang. active: 'rooms' | 'bikes' */
-Korilla.components.AppHeader = {
+Korallia.components.AppHeader = {
     props: { active: { type: String, default: 'rooms' } },
     template: `
         <header>
@@ -17,5 +17,5 @@ Korilla.components.AppHeader = {
             </div>
         </header>
     `,
-    data() { return { cfg: Korilla.config }; }
+    data() { return { cfg: Korallia.config }; }
 };

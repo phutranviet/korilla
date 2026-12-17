@@ -1,6 +1,6 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
-Korilla.components.RoomModal = {
+Korallia.components.RoomModal = {
     props: { room: { type: Object, required: true } },
     emits: ['close'],
     template: `
@@ -44,12 +44,12 @@ Korilla.components.RoomModal = {
             </div>
         </div>
     `,
-    data() { return { cfg: Korilla.config }; },
+    data() { return { cfg: Korallia.config }; },
     methods: {
-        zoom(i) { Korilla.openLightbox(this.room.images, i); }
+        zoom(i) { Korallia.openLightbox(this.room.images, i); }
     },
     computed: {
-        text() { return Korilla.i18n.roomText(this.room); },
-        gallery() { return this.room.images.map((src, i) => Korilla.img.galleryAttrs(src, i)); }
+        text() { return Korallia.i18n.roomText(this.room); },
+        gallery() { return this.room.images.map((src, i) => Korallia.img.galleryAttrs(src, i)); }
     }
 };

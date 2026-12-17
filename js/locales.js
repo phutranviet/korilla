@@ -1,7 +1,7 @@
 /* Chuỗi giao diện theo ngôn ngữ. Thêm ngôn ngữ mới: thêm 1 khối ở đây + tên trong langNames + text trong rooms.js */
-window.Korilla = window.Korilla || {};
+window.Korallia = window.Korallia || {};
 
-Korilla.langNames = {
+Korallia.langNames = {
     en: 'English',
     vi: 'Tiếng Việt',
     ja: '日本語',
@@ -10,7 +10,7 @@ Korilla.langNames = {
     uk: 'Українська'
 };
 
-Korilla.locales = {
+Korallia.locales = {
     vi: {
         contact: 'Liên Hệ Ngay',
         hero: 'Không gian sống đẳng cấp',

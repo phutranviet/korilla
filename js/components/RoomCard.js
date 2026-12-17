@@ -1,6 +1,6 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
-Korilla.components.RoomCard = {
+Korallia.components.RoomCard = {
     props: {
         room: { type: Object, required: true },
         priority: { type: Boolean, default: false } // card đầu tiên: tải ngay, ưu tiên cao
@@ -20,7 +20,7 @@ Korilla.components.RoomCard = {
         </div>
     `,
     computed: {
-        text() { return Korilla.i18n.roomText(this.room); },
-        img() { return Korilla.img.cardAttrs(this.room.thumbnail); }
+        text() { return Korallia.i18n.roomText(this.room); },
+        img() { return Korallia.img.cardAttrs(this.room.thumbnail); }
     }
 };

@@ -1,15 +1,15 @@
-Korilla.components = Korilla.components || {};
+Korallia.components = Korallia.components || {};
 
 /*
  * Nút chuyển sáng/tối. Theme ban đầu do script nhỏ trong <head> đặt (lưu trong localStorage, nếu chưa chọn thì theo hệ thống).
  * Khi người dùng chưa tự chọn, đổi theme của điện thoại/máy tính sẽ được theo dõi và áp dụng ngay.
  */
 (function () {
-    const KEY = 'korilla-theme';
-    const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    const KEY = 'korallia-theme';
+    const read = () => { try { return localStorage.getItem(KEY) || localStorage.getItem('korilla-theme'); /* khóa cũ */ } catch (e) { return null; } };
     const root = document.documentElement;
 
-    Korilla.components.ThemeToggle = {
+    Korallia.components.ThemeToggle = {
         template: `
             <button type="button" class="theme-toggle" :aria-label="label" :title="label" @click="toggle">
                 <svg v-if="theme === 'dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

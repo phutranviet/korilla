@@ -1,6 +1,6 @@
 /* Khởi tạo Vue app dùng chung cho mọi trang: gắn $t/$money và đăng ký component toàn cục. */
 (function () {
-    const K = window.Korilla;
+    const K = window.Korallia;
     const REGISTER = {
         'app-header': 'AppHeader',
         'app-footer': 'AppFooter',
