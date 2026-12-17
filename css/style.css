@@ -349,11 +349,13 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 28px 24px;
 }
 
 .video-card { margin: 0; min-width: 0; }
-.video-card.landscape { flex: 1 1 0; max-width: 780px; }
+.video-card.landscape { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; }
+.video-card.landscape video { width: min(100%, 780px); }
 .video-card.portrait { flex: 0 0 auto; width: min(100%, 300px); }
 
 .video-card video {

@@ -6,6 +6,9 @@
 window.Korallia = window.Korallia || {};
 
 Korallia.videos = [
-    { id: 'tour-2', src: './videos/tour-2.mp4', poster: './videos/tour-2.webp', orientation: 'landscape', captionKey: 'tourCap2' },
-    { id: 'tour-1', src: './videos/tour-1.mp4', poster: './videos/tour-1.webp', orientation: 'portrait', captionKey: 'tourCap1' }
+    { id: 'tour-full', src: './videos/tour-full.mp4', poster: './videos/tour-full.webp', orientation: 'landscape', captionKey: 'tourCapFull' },
+    { id: 'night-portrait', src: './videos/night-portrait.mp4', poster: './videos/night-portrait.webp', orientation: 'portrait', captionKey: 'tourCapNight' },
+    { id: 'daytime-portrait', src: './videos/daytime-portrait.mp4', poster: './videos/daytime-portrait.webp', orientation: 'portrait', captionKey: 'tourCapDay' },
+    { id: 'rooftop-skyline', src: './videos/rooftop-skyline.mp4', poster: './videos/rooftop-skyline.webp', orientation: 'landscape', captionKey: 'tourCapRooftop' },
+    { id: 'evening-aerial', src: './videos/evening-aerial.mp4', poster: './videos/evening-aerial.webp', orientation: 'landscape', captionKey: 'tourCapEvening' }
 ];
