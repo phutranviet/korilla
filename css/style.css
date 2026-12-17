@@ -350,7 +350,7 @@ header {
     transition: transform 0.3s ease;
 }
 
-.bike-promo-imglink { flex: 0 0 38%; max-width: 320px; display: block; }
+.bike-promo-imglink { flex: 0 0 42%; max-width: 440px; display: block; aspect-ratio: 4 / 3; align-self: center; }
 
 .bike-promo-img {
     width: 100%;
@@ -617,7 +617,7 @@ footer {
     .main-nav a { padding: 7px 14px; }
 
     .bike-promo { flex-direction: column; }
-    .bike-promo-imglink { flex: none; max-width: none; height: 200px; }
+    .bike-promo-imglink { flex: none; max-width: none; width: 100%; align-self: stretch; }
     .promo-actions { width: 100%; flex-direction: column; }
     .promo-actions .btn-cta { text-align: center; }
     .bike-promo-text { padding: 22px 20px 24px; }
@@ -679,4 +679,81 @@ footer {
     .header-actions { gap: 6px; }
     .header-actions .btn-cta { padding: 10px 10px; font-size: 0.85rem; }
     .lang-select { padding: 10px 26px 10px 8px; background-position: right 8px center; font-size: 0.85rem; max-width: 104px; }
+}
+
+/* ===== XEM ẢNH LỚN (lightbox) ===== */
+.zoomable { cursor: zoom-in; }
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: lbIn 0.2s ease;
+}
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+
+.lb-img {
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lb-close, .lb-nav {
+    position: absolute;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: background 0.2s;
+}
+.lb-close:hover, .lb-nav:hover { background: rgba(255, 255, 255, 0.28); }
+
+.lb-close {
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 2rem;
+    padding-bottom: 3px;
+}
+
+.lb-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 2rem;
+    padding-bottom: 4px;
+}
+.lb-nav.prev { left: 12px; }
+.lb-nav.next { right: 12px; }
+
+.lb-counter {
+    position: absolute;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+    /* Trên điện thoại dùng vuốt: ẩn nút mũi tên cho khỏi che ảnh */
+    .lb-nav { display: none; }
 }

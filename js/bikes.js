@@ -1,7 +1,7 @@
 /*
  * Dữ liệu xe cho thuê. Thêm xe mới = thêm 1 object vào mảng này.
  * Ảnh: chạy `python scripts/optimize-bike-images.py <thư_mục_ảnh> <prefix>` rồi dán danh sách ảnh vào `images`.
- * Mỗi ảnh có sẵn <name>.webp (ảnh lớn) và <name>-thumb.webp (ảnh nhỏ).
+ * Mỗi ảnh có sẵn <name>.webp (nét nhất, dùng khi bấm xem lớn), <name>-md.webp (ảnh chính trên trang) và <name>-thumb.webp (ảnh nhỏ).
  */
 window.Korilla = window.Korilla || {};
 
@@ -12,15 +12,16 @@ Korilla.bikes = [
         priceDay: 120000,      // VND / ngày
         priceMonth: 2400000,   // VND / tháng
         owner: { name: 'Rich', phone: Korilla.config.bikeHotline, whatsapp: Korilla.config.bikeHotline },
+        // Ảnh đầu tiên = ảnh đại diện (banner trang chủ + ảnh chính): chọn ảnh ngang thấy trọn xe
         images: [
-            './images/bikes/pcx-01.webp',
-            './images/bikes/pcx-02.webp',
             './images/bikes/pcx-03.webp',
+            './images/bikes/pcx-08.webp',
+            './images/bikes/pcx-02.webp',
+            './images/bikes/pcx-01.webp',
             './images/bikes/pcx-04.webp',
             './images/bikes/pcx-05.webp',
             './images/bikes/pcx-06.webp',
             './images/bikes/pcx-07.webp',
-            './images/bikes/pcx-08.webp',
             './images/bikes/pcx-09.webp',
             './images/bikes/pcx-10.webp'
         ],

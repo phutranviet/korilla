@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/bikes.css">
 
-    <link rel="preload" as="image" fetchpriority="high" href="./images/bikes/pcx-01.webp">
+    <link rel="preload" as="image" fetchpriority="high" href="./images/bikes/pcx-03-md.webp">
     <script type="speculationrules">
     {"prerender":[{"urls":["index.html"],"eagerness":"moderate"}]}
     </script>
@@ -34,6 +34,7 @@
     <script defer src="./js/components/LangSwitcher.js"></script>
     <script defer src="./js/components/SocialLinks.js"></script>
     <script defer src="./js/components/WhatsappButton.js"></script>
+    <script defer src="./js/components/Lightbox.js"></script>
     <script defer src="./js/components/ThemeToggle.js"></script>
     <script defer src="./js/components/AppHeader.js"></script>
     <script defer src="./js/components/AppFooter.js"></script>
@@ -56,6 +57,7 @@
         </main>
 
         <app-footer :whatsapp="owner.whatsapp"></app-footer>
+        <lightbox></lightbox>
     </div>
 </body>
 

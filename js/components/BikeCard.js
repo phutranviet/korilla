@@ -11,7 +11,8 @@ Korilla.components.BikeCard = {
             <div class="bike-gallery">
                 <div class="bike-stage" tabindex="0" @keydown.left.prevent="step(-1)" @keydown.right.prevent="step(1)"
                      @touchstart.passive="touchStart" @touchend.passive="touchEnd">
-                    <img class="bike-main" :src="bike.images[index]" :alt="bike.name" decoding="async"
+                    <img class="bike-bg" :src="md(bike.images[index])" alt="" aria-hidden="true">
+                    <img class="bike-main zoomable" :src="md(bike.images[index])" :alt="bike.name" decoding="async" @click="zoom"
                          :loading="priority && index === 0 ? 'eager' : 'lazy'" :fetchpriority="priority && index === 0 ? 'high' : null">
                     <button type="button" class="bike-nav prev" :aria-label="$t('prev')" @click="step(-1)">&#8249;</button>
                     <button type="button" class="bike-nav next" :aria-label="$t('next')" @click="step(1)">&#8250;</button>
@@ -59,7 +60,9 @@ Korilla.components.BikeCard = {
         text() { return Korilla.i18n.roomText(this.bike); }
     },
     methods: {
+        md(src) { return src.replace(/\.webp$/, '-md.webp'); },
         thumb(src) { return src.replace(/\.webp$/, '-thumb.webp'); },
+        zoom() { Korilla.openLightbox(this.bike.images, this.index, i => this.go(i)); },
         go(i) {
             const n = this.bike.images.length;
             this.index = (i + n) % n;
@@ -77,7 +80,7 @@ Korilla.components.BikeCard = {
         index(i) {
             // Tải trước ảnh kế bên cho mượt, và cuộn dải ảnh nhỏ tới ảnh đang chọn
             const n = this.bike.images.length;
-            [i + 1, i - 1].forEach(k => { new Image().src = this.bike.images[(k + n) % n]; });
+            [i + 1, i - 1].forEach(k => { new Image().src = this.md(this.bike.images[(k + n) % n]); });
             this.$nextTick(() => {
                 const el = this.$refs.thumbs && this.$refs.thumbs.children[i];
                 if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });

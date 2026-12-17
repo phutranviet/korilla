@@ -27,7 +27,10 @@
             warmRoom(room) { K.img.warm(room); },
             openRoom(id) { this.selectedId = id; },
             closeRoom() { this.selectedId = null; },
-            onKeydown(e) { if (e.key === 'Escape' && this.selectedId !== null) this.closeRoom(); }
+            onKeydown(e) {
+                if (e.defaultPrevented || K.lightbox.open) return; // Esc đang dùng để đóng ảnh lớn
+                if (e.key === 'Escape' && this.selectedId !== null) this.closeRoom();
+            }
         },
         mounted() {
             window.addEventListener('keydown', this.onKeydown);

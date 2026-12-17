@@ -24,7 +24,20 @@
     touch-action: pan-y;
 }
 
+.bike-bg {
+    /* Nền mờ lấp khoảng trống khi ảnh dọc nằm trong khung ngang */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(22px) brightness(0.85);
+    transform: scale(1.15);
+    pointer-events: none;
+}
+
 .bike-main {
+    position: relative;
     width: 100%;
     height: 100%;
     object-fit: contain;

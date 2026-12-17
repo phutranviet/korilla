@@ -43,6 +43,7 @@
     <script defer src="./js/components/LangSwitcher.js"></script>
     <script defer src="./js/components/SocialLinks.js"></script>
     <script defer src="./js/components/WhatsappButton.js"></script>
+    <script defer src="./js/components/Lightbox.js"></script>
     <script defer src="./js/components/ThemeToggle.js"></script>
     <script defer src="./js/components/AppHeader.js"></script>
     <script defer src="./js/components/AppFooter.js"></script>
@@ -82,7 +83,7 @@
         <section class="container bike-promo-wrap">
             <div class="bike-promo">
                 <a href="bikes.html" class="bike-promo-imglink" tabindex="-1" aria-hidden="true">
-                    <img class="bike-promo-img" :src="bike.images[0].replace('.webp', '-thumb.webp')" alt="" loading="lazy" decoding="async">
+                    <img class="bike-promo-img" :src="bike.images[0].replace('.webp', '-md.webp')" alt="" loading="lazy" decoding="async">
                 </a>
                 <div class="bike-promo-text">
                     <span class="card-type">{{ $t('navBikes') }}</span>
@@ -101,6 +102,7 @@
         <app-footer></app-footer>
 
         <room-modal v-if="selectedRoom" :room="selectedRoom" @close="closeRoom"></room-modal>
+        <lightbox></lightbox>
     </div>
 </body>
 

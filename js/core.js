@@ -10,7 +10,8 @@
         'room-card': 'RoomCard',
         'room-modal': 'RoomModal',
         'bike-card': 'BikeCard',
-        'whatsapp-button': 'WhatsappButton'
+        'whatsapp-button': 'WhatsappButton',
+        lightbox: 'Lightbox'
     };
 
     K.mountPage = function (options) {

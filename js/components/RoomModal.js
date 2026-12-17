@@ -13,7 +13,8 @@ Korilla.components.RoomModal = {
                 <div class="modal-body">
                     <div class="modal-gallery">
                         <img v-for="(img, i) in gallery" :key="img.src" :src="img.src" :srcset="img.srcset" :sizes="img.sizes"
-                             alt="korallia apartment da nang" decoding="async" :loading="i === 0 ? 'eager' : 'lazy'">
+                             alt="korallia apartment da nang" decoding="async" :loading="i === 0 ? 'eager' : 'lazy'"
+                             class="zoomable" @click="zoom(i)">
                     </div>
                     <div class="modal-details">
                         <h3>{{ $t('price') }}{{ $t('priceContact') }}</h3>
@@ -44,6 +45,9 @@ Korilla.components.RoomModal = {
         </div>
     `,
     data() { return { cfg: Korilla.config }; },
+    methods: {
+        zoom(i) { Korilla.openLightbox(this.room.images, i); }
+    },
     computed: {
         text() { return Korilla.i18n.roomText(this.room); },
         gallery() { return this.room.images.map((src, i) => Korilla.img.galleryAttrs(src, i)); }
