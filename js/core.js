@@ -1,0 +1,25 @@
+/* Khởi tạo Vue app dùng chung cho mọi trang: gắn $t/$money và đăng ký component toàn cục. */
+(function () {
+    const K = window.Korilla;
+    const REGISTER = {
+        'app-header': 'AppHeader',
+        'app-footer': 'AppFooter',
+        'lang-switcher': 'LangSwitcher',
+        'theme-toggle': 'ThemeToggle',
+        'social-links': 'SocialLinks',
+        'room-card': 'RoomCard',
+        'room-modal': 'RoomModal',
+        'bike-card': 'BikeCard',
+        'whatsapp-button': 'WhatsappButton'
+    };
+
+    K.mountPage = function (options) {
+        const app = Vue.createApp(options);
+        app.config.globalProperties.$t = K.i18n.t;
+        app.config.globalProperties.$money = K.i18n.money;
+        Object.entries(REGISTER).forEach(([tag, name]) => {
+            if (K.components[name]) app.component(tag, K.components[name]);
+        });
+        return app.mount('#app');
+    };
+})();

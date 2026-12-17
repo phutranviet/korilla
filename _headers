@@ -1,0 +1,9 @@
+# Netlify / Cloudflare Pages: cache lâu cho ảnh và vendor. Khi thay ảnh, đổi tên file để tránh bị cache cũ.
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/css/*
+  Cache-Control: public, max-age=3600
+/js/*
+  Cache-Control: public, max-age=3600

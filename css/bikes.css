@@ -1,0 +1,139 @@
+/* ===== TRANG THUÊ XE ===== */
+.bike-list { display: flex; flex-direction: column; gap: 40px; margin-top: 40px; }
+
+.bike-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 32px;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--card-border);
+}
+
+/* --- Gallery --- */
+.bike-gallery { min-width: 0; }
+
+.bike-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--stage-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.bike-main {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.bike-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 3px;
+    transition: background 0.2s;
+}
+.bike-nav:hover { background: rgba(0, 0, 0, 0.7); }
+.bike-nav.prev { left: 10px; }
+.bike-nav.next { right: 10px; }
+
+.bike-counter {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.bike-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+}
+
+.bike-thumb {
+    flex: 0 0 auto;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--stage-bg);
+    opacity: 0.65;
+    scroll-snap-align: center;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+.bike-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bike-thumb:hover { opacity: 1; }
+.bike-thumb.active { opacity: 1; border-color: var(--primary-color); }
+
+/* --- Thông tin --- */
+.bike-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bike-name { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 2px 0 6px; }
+.bike-desc { color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+.bike-info .modal-features { margin-bottom: 14px; }
+
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+
+.price-box {
+    background: var(--price-bg);
+    border: 1px solid var(--price-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.price-label { font-size: 0.85rem; color: var(--muted); }
+.price-value { font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--price-value); overflow-wrap: anywhere; }
+
+.bike-owner { color: var(--muted); margin-bottom: 8px; }
+
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-row .btn-call { flex: 1 1 220px; text-align: center; font-size: 1.05rem; padding: 14px 20px; border-radius: 10px; }
+.contact-row .btn-wa { flex: 1 1 160px; padding: 14px 20px; border-radius: 10px; font-size: 1.05rem; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .bike-card { grid-template-columns: 1fr; gap: 20px; padding: 16px; }
+}
+
+@media (max-width: 768px) {
+    .page-hero { padding: 40px 16px; }
+    .bike-list { margin-top: 24px; }
+    .bike-nav { width: 38px; height: 38px; }
+    .bike-thumb { width: 64px; height: 64px; }
+}
+
+@media (max-width: 380px) {
+    .price-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bike Rental in Da Nang - Korallia</title>
+    <!-- Chọn theme (sáng/tối) trước khi vẽ trang để không bị nháy: ưu tiên lựa chọn đã lưu, không thì theo hệ thống -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('korilla-theme');
+                if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="icon" type="image/png" href="./images/korallia-apartment-danang-favicon.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/bikes.css">
+
+    <link rel="preload" as="image" fetchpriority="high" href="./images/bikes/pcx-01.webp">
+    <script type="speculationrules">
+    {"prerender":[{"urls":["index.html"],"eagerness":"moderate"}]}
+    </script>
+
+    <script defer src="./js/vendor/vue.global.prod.min.js"></script>
+    <script defer src="./js/config.js"></script>
+    <script defer src="./js/locales.js"></script>
+    <script defer src="./js/rooms.js"></script>
+    <script defer src="./js/bikes.js"></script>
+    <script defer src="./js/images.js"></script>
+    <script defer src="./js/i18n.js"></script>
+    <script defer src="./js/components/LangSwitcher.js"></script>
+    <script defer src="./js/components/SocialLinks.js"></script>
+    <script defer src="./js/components/WhatsappButton.js"></script>
+    <script defer src="./js/components/ThemeToggle.js"></script>
+    <script defer src="./js/components/AppHeader.js"></script>
+    <script defer src="./js/components/AppFooter.js"></script>
+    <script defer src="./js/components/BikeCard.js"></script>
+    <script defer src="./js/core.js"></script>
+    <script defer src="./js/bikes-app.js"></script>
+</head>
+
+<body>
+    <div id="app" v-cloak>
+        <app-header active="bikes"></app-header>
+
+        <section class="page-hero">
+            <h1>{{ $t('bikeHero') }}</h1>
+            <p>{{ $t('bikeHeroDesc') }}</p>
+        </section>
+
+        <main class="container bike-list">
+            <bike-card v-for="(b, i) in bikes" :key="b.id" :bike="b" :priority="i === 0"></bike-card>
+        </main>
+
+        <app-footer :whatsapp="owner.whatsapp"></app-footer>
+    </div>
+</body>
+
+</html>
