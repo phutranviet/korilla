@@ -72,11 +72,16 @@ body {
 
 img { max-width: 100%; }
 
-/* Trước khi Vue chạy: vẫn hiện khung (header, banner) để người dùng thấy trang ngay, chỉ ẩn phần chữ {{ }} chưa render */
-[v-cloak] header > *,
-[v-cloak] .hero > :not(.hero-bg),
+/*
+ * Trước khi Vue chạy xong: vẫn hiện khung (thanh header, banner) để người dùng thấy trang ngay,
+ * nhưng ẩn MỌI phần chữ để không lộ chuỗi {{ ... }} chưa được render.
+ */
+[v-cloak] :where(h1, h2, h3, h4, p, a, button, span, li, strong, figcaption, select, label, small, time),
 [v-cloak] .container,
 [v-cloak] footer { visibility: hidden; }
+
+/* Chừa sẵn chỗ cho header (custom element chưa được Vue thay thế) để trang không bị đẩy xuống khi header hiện ra */
+[v-cloak] app-header { display: block; min-height: 69px; background: var(--dark-bg); }
 
 /* ===== HEADER ===== */
 header {
@@ -639,6 +644,7 @@ footer {
 
 @media (max-width: 768px) {
     html { scroll-padding-top: 130px; }
+    [v-cloak] app-header { min-height: 112px; }
     header { padding: 10px 16px; flex-wrap: wrap; }
     .logo { font-size: 1.3rem; order: 1; }
     .header-actions { order: 2; margin-left: auto; }
