@@ -153,7 +153,9 @@ header {
 }
 
 .lang-select:hover { background-color: rgba(255, 255, 255, 0.14); }
-.lang-select option { color: #222; background: #fff; }
+.lang-select { color-scheme: dark; }
+.lang-select option { color: #fff; background: #1f1f1f; }
+.lang-select option:checked { background: #c09e6c linear-gradient(#c09e6c, #c09e6c); color: #1a1a1a; }
 
 :focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
 
