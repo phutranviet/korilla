@@ -7,7 +7,7 @@
  *   DELETE /api/viewings?id=<id>         (admin) xóa lịch + passport
  */
 const crypto = require('crypto');
-const { checkAuth, readRaw, putEnc, getEnc, listEnc, delPaths } = require('./_lib');
+const { checkAuth, readRaw, putEnc, getEnc, listEnc, delPaths, notify } = require('./_lib');
 
 const LANGS = ['vi', 'en', 'ja', 'ko', 'ru', 'uk'];
 const STATUSES = ['pending', 'approved', 'rejected', 'done'];
@@ -71,6 +71,8 @@ async function create(req, res) {
 
     await putEnc('vpass/' + rec.id + '.bin', img);
     await putEnc('viewings/' + rec.id + '.bin', Buffer.from(JSON.stringify(rec)));
+    const when = rec.date.split('-').reverse().join('/') + ' ' + rec.time;
+    await notify('Lịch xem phòng mới\n' + rec.name + ' (' + (rec.contactType === 'zalo' ? 'Zalo' : 'WhatsApp') + ')\n' + (rec.roomTitle || 'Phòng') + '\n' + when, 'https://' + (req.headers.host || 'korallia-apartment.vercel.app') + '/admin.html').catch(() => {});
     return res.status(200).json({ ok: true });
 }
 

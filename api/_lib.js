@@ -131,4 +131,23 @@ async function delPaths(paths) {
     if (urls.length) await del(urls);
 }
 
-module.exports = { encrypt, decrypt, putEnc, getEnc, listEnc, delPaths, del, list, checkAuth, readBikes, writeBikes, sanitizeBike, deleteUnusedImages, readRaw, put, isBlobUrl };
+/*
+ * Báo cho chủ nhà khi có lịch xem phòng mới. Mỗi kênh tự bật khi có biến môi trường tương ứng (không có thì bỏ qua):
+ *   Telegram:  TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+ *   WhatsApp:  CALLMEBOT_PHONE + CALLMEBOT_APIKEY   (dịch vụ CallMeBot, không chính thức)
+ *   ntfy.sh:   NTFY_TOPIC                           (app ntfy trên điện thoại)
+ * Không bao giờ gửi ảnh passport hay số điện thoại khách qua các kênh này.
+ */
+async function notify(text, link) {
+    const e = process.env, jobs = [];
+    const body = text + (link ? '\n' + link : '');
+    if (e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_CHAT_ID) jobs.push(fetch('https://api.telegram.org/bot' + e.TELEGRAM_BOT_TOKEN + '/sendMessage', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: e.TELEGRAM_CHAT_ID, text: body, disable_web_page_preview: true })
+    }));
+    if (e.CALLMEBOT_PHONE && e.CALLMEBOT_APIKEY) jobs.push(fetch('https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(e.CALLMEBOT_PHONE) + '&text=' + encodeURIComponent(body) + '&apikey=' + encodeURIComponent(e.CALLMEBOT_APIKEY)));
+    if (e.NTFY_TOPIC) jobs.push(fetch('https://ntfy.sh/' + encodeURIComponent(e.NTFY_TOPIC), { method: 'POST', body: text, headers: Object.assign({ Title: 'New viewing request' }, link ? { Click: link } : {}) }));
+    // Chờ tối đa 5 giây, lỗi một kênh không ảnh hưởng việc lưu lịch của khách
+    await Promise.race([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 5000))]);
+}
+
+module.exports = { notify, encrypt, decrypt, putEnc, getEnc, listEnc, delPaths, del, list, checkAuth, readBikes, writeBikes, sanitizeBike, deleteUnusedImages, readRaw, put, isBlobUrl };
